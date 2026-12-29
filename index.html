@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الأدوية الشامل</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0d9488">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col pb-20">
+
+    <!-- Header -->
+    <header class="bg-slate-800/90 backdrop-blur-md border-b border-slate-700 sticky top-0 z-40 px-4 py-3 shadow-lg">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center shadow-md shadow-teal-900/30">
+                    <i data-lucide="pill" class="w-6 h-6 text-white animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold text-teal-400 leading-tight">دليل الأدوية الشامل</h1>
+                    <p class="text-[10px] text-slate-400">إعداد وتصميم: علي صادق خليل عبدالله</p>
+                </div>
+            </div>
+            <button onclick="toggleDonateModal()" class="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-lg text-xs transition-all shadow-md">
+                <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                <span>دعم وتبرع</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto w-full px-4 py-4 flex-1">
+        <!-- Disclaimer Banner -->
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 mb-5 flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-amber-200/90 leading-relaxed">
+                <strong class="text-amber-400">تنبيه هام وإخلاء مسؤولية:</strong>
+                المعلومات والجرعات الواردة في هذا التطبيق هي لأغراض تعليمية وإرشادية فقط. يجب استشارة الطبيب المختص أو الصيدلي قبل تناول أي دواء.
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 shadow-xl mb-6">
+            <div class="relative">
+                <i data-lucide="search" class="absolute right-3.5 top-3.5 text-slate-400 w-5 h-5"></i>
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ابحث عن دواء (علمي/تجاري) أو عضو أو موقع الالتهاب..." class="w-full bg-slate-900 border border-slate-600 rounded-xl py-3 pr-11 pl-4 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all">
+            </div>
+
+            <!-- Smart Organ Filter for Infections -->
+            <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <p class="text-xs text-slate-400 font-semibold mb-2 flex items-center gap-1.5">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-teal-400"></i>
+                    ابحث حسب موقع الالتهاب (الأنسب للعضو):
+                </p>
+                <div class="flex flex-wrap gap-1.5" id="organFilters">
+                    <button onclick="filterByOrgan('الصدر والرئتين')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الصدر والرئتين</button>
+                    <button onclick="filterByOrgan('المسالك البولية')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">المسالك البولية</button>
+                    <button onclick="filterByOrgan('الحلق واللوزتين')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الحلق واللوزتين</button>
+                    <button onclick="filterByOrgan('الجلد والأنسجة')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الجلد والأنسجة</button>
+                    <button onclick="filterByOrgan('الأسنان واللثة')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الأسنان واللثة</button>
+                    <button onclick="filterByOrgan('الأذن والجيوب الأنفية')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الأذن والجيوب</button>
+                    <button onclick="filterByOrgan('الجهاز الهضمي والبطن')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">البطن والأمعاء</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="flex overflow-x-auto gap-2 pb-3 mb-6 custom-scroll scroll-smooth" id="categoryTabs">
+            <!-- Dynamic Category Buttons -->
+        </div>
+
+        <!-- Section Header Info -->
+        <div id="sectionHeader" class="mb-4 hidden">
+            <div class="bg-gradient-to-r from-teal-900/40 to-slate-800/80 border border-teal-500/30 rounded-xl p-3 flex items-center justify-between">
+                <span id="sectionTitle" class="text-sm font-bold text-teal-300"></span>
+                <button onclick="resetFilters()" class="text-xs text-slate-400 hover:text-teal-400 underline">عرض الكل</button>
+            </div>
+        </div>
+
+        <!-- Medicines List -->
+        <div id="medicinesContainer" class="space-y-4">
+            <!-- Cards generated dynamically -->
+        </div>
+    </main>
+
+    <!-- Bottom App Footer / Copyright -->
+    <footer class="bg-slate-800 border-t border-slate-700 py-4 px-4 text-center text-xs text-slate-400 fixed bottom-0 left-0 right-0 z-30">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 justify-center">
+                <i data-lucide="copyright" class="w-3.5 h-3.5 text-teal-500"></i>
+                <span>حقوق النشر محفوظة © ٢٠٢٦ - <strong>علي صادق خليل عبدالله</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="bg-teal-500/10 text-teal-400 border border-teal-500/30 px-2 py-0.5 rounded text-[10px] font-bold">تطبيق مجاني 100%</span>
+                <span class="text-slate-500">|</span>
+                <button onclick="toggleDonateModal()" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-amber-400"></i> دعم التطبيق
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Donate Modal -->
+    <div id="donateModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="toggleDonateModal()" class="absolute top-4 left-4 text-slate-400 hover:text-slate-100 p-1.5 rounded-lg bg-slate-700/50">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="heart" class="w-6 h-6 fill-current"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100">دعم وتبرع لتطوير التطبيق</h3>
+                <p class="text-xs text-slate-400 mt-1">تطبيق مجاني ومستمر بفضل دعمكم. يمكنك المساهمة عبر:</p>
+            </div>
+
+            <div class="space-y-3.5">
+                <!-- Method 1: Zain Cash -->
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-red-600/10 flex items-center justify-center text-red-500 font-bold text-xs">Z</div>
+                        <div>
+                            <p class="text-xs text-slate-400">زين كاش / الدعم 1</p>
+                            <p id="num1" class="text-sm font-bold text-slate-200">07724731115</p>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('07724731115', 'btnCopy1')" id="btnCopy1" class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-teal-400 rounded-lg flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                    </button>
+                </div>
+
+                <!-- Method 2: AsiaHawala -->
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400 font-bold text-xs">A</div>
+                        <div>
+                            <p class="text-xs text-slate-400">آسيا حوالة / الدعم 2</p>
+                            <p id="num2" class="text-sm font-bold text-slate-200">07515154470</p>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('07515154470', 'btnCopy2')" id="btnCopy2" class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-teal-400 rounded-lg flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                    </button>
+                </div>
+
+                <!-- Method 3: MasterCard -->
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 font-bold text-xs">M</div>
+                        <div>
+                            <p class="text-xs text-slate-400">رقم الماستر كارد / كي كارد</p>
+                            <p id="num3" class="text-sm font-bold text-slate-200">4458686567</p>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('4458686567', 'btnCopy3')" id="btnCopy3" class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-teal-400 rounded-lg flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-[10px] text-center text-slate-500 mt-4">بإشراف المطور والمصمم: علي صادق خليل عبدالله</p>
+        </div>
+    </div>
+
+    <!-- Script / Database -->
+    <script>
+        const medicinesData = [
+            // 1. أدوية القلب
+            {
+                id: 1,
+                name: "ديجوكسين (Digoxin / Lanoxin)",
+                type: "cardiac",
+                categoryAr: "أدوية القلب",
+                icon: "heart",
+                dose: "0.125 ملغ إلى 0.25 ملغ مرة واحدة يومياً عن طريق الفم.",
+                indications: "قصور القلب (Heart Failure)، الرجفان الأذيني (Atrial Fibrillation).",
+                organs: [],
+                notes: "يجب مراقبة نبض القلب ومستويات البوتاسيوم ووظائف الكلى بانتظام."
+            },
+            {
+                id: 2,
+                name: "أميودارون (Amiodarone / Cordarone)",
+                type: "cardiac",
+                categoryAr: "أدوية القلب",
+                icon: "heart",
+                dose: "جرعة أولية 200 ملغ 3 مرات يومياً، ثم تخفض تدريجياً لجرعة صيانة 100-200 ملغ يومياً.",
+                indications: "اضطرابات نبضات القلب الخطيرة (Ventricular Arrythmias)، الرجفان الأذيني.",
+                organs: [],
+                notes: "يحتاج لمراقبة دورية لوظائف الغدة الدرقية، الكبد، وفحص الصدر."
+            },
+            {
+                id: 3,
+                name: "أسبيرين 81 ملغ (Baby Aspirin)",
+                type: "cardiac",
+                categoryAr: "أدوية القلب",
+                icon: "heart",
+                dose: "81 ملغ إلى 100 ملغ مرة واحدة يومياً بعد الطعام.",
+                indications: "الوقاية من الجلطات القلبية والسكتات الدماغية، حماية الشرايين.",
+                organs: [],
+                notes: "يؤخذ بعد الأكل لتجنب تهيج المعدة. يمنع في حالات القرحة النشطة."
+            },
+            {
+                id: 4,
+                name: "كلوبيدوغريل (Clopidogrel / Plavix)",
+                type: "cardiac",
+                categoryAr: "أدوية القلب",
+                icon: "heart",
+                dose: "75 ملغ مرة واحدة يومياً.",
+                indications: "الوقاية من الجلطات بعد تركيب الشبكات (Stents) أو النوبات القلبية.",
+                organs: [],
+                notes: "مضاد تجمع صفائح دموي قوي، يمنع النزيف."
+            },
+
+            // 2. أدوية الضغط
+            {
+                id: 5,
+                name: "أملوديبين (Amlodipine / Norvasc)",
+                type: "hypertension",
+                categoryAr: "أدوية الضغط",
+                icon: "activity",
+                dose: "5 ملغ إلى 10 ملغ مرة واحدة يومياً.",
+                indications: "ارتفاع ضغط الدم الشرياني، الذبحة الصدرية المستقرة.",
+                organs: [],
+                notes: "من حاصرات قنوات الكالسيوم. قد يسبب تورماً طفيفاً في الكاحلين كعرض جانبي."
+            },
+            {
+                id: 6,
+                name: "ليزينوبريل (Lisinopril / Zestril)",
+                type: "hypertension",
+                categoryAr: "أدوية الضغط",
+                icon: "activity",
+                dose: "10 ملغ إلى 40 ملغ مرة واحدة يومياً صباحاً.",
+                indications: "ارتفاع ضغط الدم، حماية الكلى لمرضى السكري، قصور القلب.",
+                organs: [],
+                notes: "من مثبطات ACE. قد يسبب سعالاً جافاً لدى بعض المرضى."
+            },
+            {
+                id: 7,
+                name: "فالسارتان (Valsartan / Diovan)",
+                type: "hypertension",
+                categoryAr: "أدوية الضغط",
+                icon: "activity",
+                dose: "80 ملغ إلى 160 ملغ مرة واحدة يومياً.",
+                indications: "ارتفاع ضغط الدم الشرياني، قصور القلب، حماية عضلة القلب.",
+                organs: [],
+                notes: "من حاصرات مستقبلات الأنجيوتنسين (ARBs)، بديل ممتاز في حال حدوث سعال مع ACE inhibitors."
+            },
+            {
+                id: 8,
+                name: "بيسوبرولول (Bisoprolol / Concor)",
+                type: "hypertension",
+                categoryAr: "أدوية الضغط",
+                icon: "activity",
+                dose: "2.5 ملغ إلى 10 ملغ مرة واحدة يومياً.",
+                indications: "ارتفاع ضغط الدم، تنظيم ضربات القلب، قصور القلب المستقر.",
+                organs: [],
+                notes: "من حاصرات بيتا الانتقائية. لا يوقف فجأة."
+            },
+
+            // 3. أدوية السكري
+            {
+                id: 9,
+                name: "ميتفورمين (Metformin / Glucophage)",
+                type: "diabetes",
+                categoryAr: "أدوية السكري",
+                icon: "droplet",
+                dose: "500 ملغ إلى 1000 ملغ مرتين يومياً مع أو بعد الوجبات مباشرة.",
+                indications: "السكري من النمط الثاني (Type 2 Diabetes)، علاج تكيس المبايض.",
+                organs: [],
+                notes: "يساعد في زيادة حساسية الأنسولين ويُفضّل تناوله مع الطعام لتجنب اضطراب المعدة."
+            },
+            {
+                id: 10,
+                name: "إمباغليفلوزين (Empagliflozin / Jardiance)",
+                type: "diabetes",
+                categoryAr: "أدوية السكري",
+                icon: "droplet",
+                dose: "10 ملغ إلى 25 ملغ مرة واحدة يومياً صباحاً.",
+                indications: "السكري النمط الثاني، حماية القلب والكلى من مضاعفات السكري.",
+                organs: [],
+                notes: "يعمل عن طريق طرح السكر الزائد في البول. يحتاج شرب كميات كافية من الماء."
+            },
+            {
+                id: 11,
+                name: "سيتاغلبتين (Sitagliptin / Januvia)",
+                type: "diabetes",
+                categoryAr: "أدوية السكري",
+                icon: "droplet",
+                dose: "100 ملغ مرة واحدة يومياً.",
+                indications: "السكري من النمط الثاني (منظم هرمون الإنكريتين).",
+                organs: [],
+                notes: "يؤخذ مع أو بدون طعام، مناسب للتحكم بالسكر بعد الوجبات."
+            },
+            {
+                id: 12,
+                name: "أنسولين غلارجين (Insulin Glargine / Lantus)",
+                type: "diabetes",
+                categoryAr: "أدوية السكري",
+                icon: "droplet",
+                dose: "جرعة أساسية محددة من قبل الطبيب (مثلاً 10-20 وحدة دولية) تحت الجلد مرة واحدة يومياً في نفس الوقت.",
+                indications: "السكري من النمط الأول والنمط الثاني المتقدم.",
+                organs: [],
+                notes: "أنسولين طويل المفعول (24 ساعة). يحفظ في الثلاجة ولا يجمد."
+            },
+
+            // 4. أدوية الدهنيات
+            {
+                id: 13,
+                name: "أوتورفاستاتين (Atorvastatin / Lipitor)",
+                type: "lipid",
+                categoryAr: "أدوية الدهنيات",
+                icon: "shield",
+                dose: "10 ملغ إلى 40 ملغ (وقد تصل لـ 80 ملغ) مرة واحدة يومياً مساءً.",
+                indications: "ارتفاع الكوليسترول والدهون الثلاثية، الوقاية من جلطات الشرايين.",
+                organs: [],
+                notes: "يُفضل تناوله مساءً. ينصح بفحص إنزيمات الكبد دورياً."
+            },
+            {
+                id: 14,
+                name: "روبروفاستاتين (Rosuvastatin / Crestor)",
+                type: "lipid",
+                categoryAr: "أدوية الدهنيات",
+                icon: "shield",
+                dose: "5 ملغ إلى 20 ملغ مرة واحدة يومياً.",
+                indications: "ارتفاع الكوليسترول الضار LDL والوقاية الوعائية القلبية.",
+                organs: [],
+                notes: "قوي الفعالية في خفض الكوليسترول السيء."
+            },
+            {
+                id: 15,
+                name: "فينوفايبرات (Fenofibrate / Lipanthyl)",
+                type: "lipid",
+                categoryAr: "أدوية الدهنيات",
+                icon: "shield",
+                dose: "145 ملغ إلى 200 ملغ مرة واحدة يومياً مع الوجبة الرئيسية.",
+                indications: "ارتفاع الدهون الثلاثية الشديد (Triglycerides) في الدم.",
+                organs: [],
+                notes: "مخصص بالدرجة الأولى للدهون الثلاثية لتقليل خطر التهاب البنكرياس."
+            },
+
+            // 5. أدوية الالتهابات
+            {
+                id: 16,
+                name: "أموكسيسيلين + كلافولانيك أسيد (Augmentin / Amoxiclav)",
+                type: "infections",
+                categoryAr: "أدوية الالتهابات",
+                icon: "virus",
+                dose: "625 ملغ إلى 1 غرام كل 12 ساعة لمدة 5-7 أيام بعد الطعام.",
+                indications: "التهابات الجهاز التنفسي، اللوزتين، الحلق، الجيوب الأنفية، التهاب الأذن الوسطى، والأسنان.",
+                organs: ["الحلق واللوزتين", "الصدر والرئتين", "الأذن والجيوب الأنفية", "الأسنان واللثة"],
+                bestFor: ["الحلق واللوزتين", "الأذن والجيوب الأنفية"],
+                notes: "مضاد حيوي واسع الطيف، يؤخذ بعد الطعام مباشرة لتجنب اضطراب المعدة."
+            },
+            {
+                id: 17,
+                name: "سبروفلوكساسين (Ciprofloxacin / Cipro)",
+                type: "infections",
+                categoryAr: "أدوية الالتهابات",
+                icon: "virus",
+                dose: "500 ملغ كل 12 ساعة لمدة 3-7 أيام (حسب الحالة).",
+                indications: "التهابات المسالك البولية الحادة، التهابات الكلى، والتهابات الجهاز الهضمي والبروستات.",
+                organs: ["المسالك البولية", "الجهاز الهضمي والبطن"],
+                bestFor: ["المسالك البولية"],
+                notes: "يجب شرب كميات وافرة من الماء. لا يؤخذ مع منتجات الألبان أو الكالسيوم في نفس الوقت."
+            },
+            {
+                id: 18,
+                name: "أزيثرومايسين (Azithromycin / Zithromax)",
+                type: "infections",
+                categoryAr: "أدوية الالتهابات",
+                icon: "virus",
+                dose: "500 ملغ مرة واحدة يومياً لمدة 3 أيام (أو 500 ملغ باليوم الأول ثم 250 ملغ لمدة 4 أيام).",
+                indications: "التهابات الصدر والرئتين (التهاب الرئة، الشعب الهوائية)، الحلق، والتهابات الأذن.",
+                organs: ["الصدر والرئتين", "الحلق واللوزتين", "الأذن والجيوب الأنفية"],
+                bestFor: ["الصدر والرئتين"],
+                notes: "مضاد حيوي سريع المفعول، يؤخذ قبل الأكل بساعة أو بعده بساعتين."
+            },
+            {
+                id: 19,
+                name: "ميترونيدازول (Metronidazole / Flagyl)",
+                type: "infections",
+                categoryAr: "أدوية الالتهابات",
+                icon: "virus",
+                dose: "500 ملغ كل 8 ساعات لمدة 5-7 أيام.",
+                indications: "التهابات الأمعاء والبطن، الإسهال الأميبي، التهابات الأسنان اللاهوائية.",
+                organs: ["الجهاز الهضمي والبطن", "الأسنان واللثة"],
+                bestFor: ["الجهاز الهضمي والبطن"],
+                notes: "مضاد للجراثيم اللاهوائية والطفيليات. يجب تجنب الكحوليات تماماً أثناء العلاج."
+            },
+            {
+                id: 20,
+                name: "سيفالكسين (Cephalexin / Keflex)",
+                type: "infections",
+                categoryAr: "أدوية الالتهابات",
+                icon: "virus",
+                dose: "500 ملغ كل 6 إلى 8 ساعات.",
+                indications: "التهابات الجلد والأنسجة الرخوة، الدمامل، التهابات البول الخفيفة.",
+                organs: ["الجلد والأنسجة", "المسالك البولية"],
+                bestFor: ["الجلد والأنسجة"],
+                notes: "من عائلة السيفالوسبورينات، آمن وفعال لعدوى الجلد."
+            },
+
+            // 6. الأدوية الجلدية
+            {
+                id: 21,
+                name: "كريم ميبيروكسين (Mupirocin / Bactroban)",
+                type: "dermatology",
+                categoryAr: "الأدوية الجلدية",
+                icon: "sparkles",
+                dose: "دهن المنطقة المصابة 2-3 مرات يومياً لمدة 5-10 أيام.",
+                indications: "التهابات الجلد البكتيرية، الدمامل، حب الشباب الملتهب، القوباء (Impetigo).",
+                organs: ["الجلد والأنسجة"],
+                notes: "مضاد حيوي موضعي موضعي للاستخدام الخارجي فقط."
+            },
+            {
+                id: 22,
+                name: "كريم هيدروكورتيزون 1% (Hydrocortisone)",
+                type: "dermatology",
+                categoryAr: "الأدوية الجلدية",
+                icon: "sparkles",
+                dose: "دهن طبقة رقيقة مرتين يومياً لمدة لا تتجاوز 5-7 أيام.",
+                indications: "الأكزيما، الحساسية الجلدية، لدغات الحشرات، الحكة والاحمرار.",
+                organs: ["الجلد والأنسجة"],
+                notes: "كورتيزون خفيف. يمنع استخدامه لفترات طويلة على الوجه دون إشراف."
+            },
+            {
+                id: 23,
+                name: "كلوتريمازول (Clotrimazole / Canesten)",
+                type: "dermatology",
+                categoryAr: "الأدوية الجلدية",
+                icon: "sparkles",
+                dose: "دهن المنطقة المصابة 2-3 مرات يومياً لمدة 2-4 أسابيع.",
+                indications: "الفطريات الجلدية، سعفة القدم (قدم الرياضي)، التينيا، فطريات الثنايا.",
+                organs: ["الجلد والأنسجة"],
+                notes: "مضاد فطريات موضعي. يجب استكمال العلاج حتى بعد اختفاء الأعراض."
+            },
+
+            // 7. المسكنات
+            {
+                id: 24,
+                name: "باراسيتامول (Paracetamol / Panadol)",
+                type: "painkillers",
+                categoryAr: "المسكنات",
+                icon: "heart-pulse",
+                dose: "500 ملغ إلى 1000 ملغ (1-2 حبة) كل 6-8 ساعات عند الحاجة. (الحد الأقصى 4 غرام يومياً).",
+                indications: "تسكين الآلام الخفيفة إلى المتوسطة، خافض للحرارة، الصداع، آلام المفاصل والأسنان.",
+                organs: ["الأسنان واللثة", "الحلق واللوزتين", "الجلد والأنسجة", "الأذن والجيوب الأنفية", "الصدر والرئتين"],
+                notes: "آمن على المعدة. يجب الحذر من تجاوز الجرعة اليومية لتجنب سمية الكبد."
+            },
+            {
+                id: 25,
+                name: "إيبوبروفين (Ibuprofen / Brufen)",
+                type: "painkillers",
+                categoryAr: "المسكنات",
+                icon: "heart-pulse",
+                dose: "400 ملغ كل 8 ساعات بعد الطعام مباشرة عند الحاجة.",
+                indications: "آلام المفاصل، الصداع، آلام الطمث، آلام الأسنان، مضاد للالتهاب.",
+                organs: ["الأسنان واللثة", "الأذن والجيوب الأنفية"],
+                notes: "يجب تناوله بعد الطعام لتجنب آلام وقرحة المعدة. يحذر لمرضى الكلى والضغط."
+            },
+            {
+                id: 26,
+                name: "ديكلوفيناك الصوديوم (Voltaren / Diclofenac)",
+                type: "painkillers",
+                categoryAr: "المسكنات",
+                icon: "heart-pulse",
+                dose: "50 ملغ مرتين إلى 3 مرات يومياً، أو 75-100 ملغ حبوب ممتدة المفعول بعد الطعام.",
+                indications: "الآلام الحادة والمزمنة، التهاب المفاصل الروماتيزمي، آلام الظهر والعضلات، آلام الأسنان الشديدة.",
+                organs: ["الأسنان واللثة"],
+                notes: "مسكن ومضاد التهاب قوي. يؤخذ بحذر شديد لمرضى المعدة والقلب والكلى."
+            },
+
+            // 8. أدوية التهابات الجهاز التنفسي
+            {
+                id: 27,
+                name: "سالبوتامول بخاخ (Salbutamol / Ventolin)",
+                type: "respiratory",
+                categoryAr: "ادوية التهابات الجهاز التنفسي",
+                icon: "wind",
+                dose: "بختان عند اللزوم (ضيق التنفس)، حتى 4 مرات يومياً.",
+                indications: "تخفيف ضيق التنفس، أزمات الربو، التهاب الشعب الهوائية الانسدادي.",
+                organs: ["الصدر والرئتين"],
+                bestFor: ["الصدر والرئتين"],
+                notes: "موسع قصبات سريع المفعول. قد يسبب رجفة مؤقتة خفيفة في اليدين وزيادة دقات القلب."
+            },
+            {
+                id: 28,
+                name: "بوديزونيد + فورموتيرول (Symbicort)",
+                type: "respiratory",
+                categoryAr: "ادوية التهابات الجهاز التنفسي",
+                icon: "wind",
+                dose: "بخة إلى بختين مرتين يومياً بانتظام.",
+                indications: "علاج وقائي وموسع للشعب الهوائية في حالات الربو المزمن والتهاب القصبات.",
+                organs: ["الصدر والرئتين"],
+                notes: "يحتوي على كورتيزون مستنشق وموسع قصبات طويل المفعول. يجب المضمضة بعد الاستخدام."
+            },
+            {
+                id: 29,
+                name: "مونتيلوكاست (Montelukast / Singulair)",
+                type: "respiratory",
+                categoryAr: "ادوية التهابات الجهاز التنفسي",
+                icon: "wind",
+                dose: "10 ملغ حبة واحدة يومياً مساءً قبل النوم.",
+                indications: "حساسية الصدر، الوقاية من نوبات الربو، والتهاب الأنف التحسسي.",
+                organs: ["الصدر والرئتين", "الأذن والجيوب الأنفية"],
+                notes: "يؤخذ بانتظام يومياً في المساء لتحسين القدرة على التنفس ليلاً."
+            },
+            {
+                id: 30,
+                name: "أسيتيل سيستيين (Acetylcysteine / Fluimucil)",
+                type: "respiratory",
+                categoryAr: "ادوية التهابات الجهاز التنفسي",
+                icon: "wind",
+                dose: "فوار 600 ملغ مرة واحدة يومياً في نصف كوب ماء، أو 200 ملغ 3 مرات يومياً.",
+                indications: "مذيب وطارد للبلغم في التهابات الجهاز التنفسي الحادة والمزمنة.",
+                organs: ["الصدر والرئتين"],
+                notes: "يساعد في تسييل البلغم اللزج. ينصح بزيادة شرب السوائل معه."
+            }
+        ];
+
+        const categories = [
+            { id: "all", name: "الكل", icon: "grid" },
+            { id: "cardiac", name: "أدوية القلب", icon: "heart" },
+            { id: "hypertension", name: "أدوية الضغط", icon: "activity" },
+            { id: "diabetes", name: "أدوية السكري", icon: "droplet" },
+            { id: "lipid", name: "أدوية الدهنيات", icon: "shield" },
+            { id: "infections", name: "أدوية الالتهابات", icon: "virus" },
+            { id: "dermatology", name: "الأدوية الجلدية", icon: "sparkles" },
+            { id: "painkillers", name: "المسكنات", icon: "heart-pulse" },
+            { id: "respiratory", name: "الجهاز التنفسي", icon: "wind" }
+        ];
+
+        let currentCategory = "all";
+        let currentOrganFilter = "";
+
+        // Initialize UI
+        function init() {
+            renderTabs();
+            renderMedicines();
+            lucide.createIcons();
+        }
+
+        function renderTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="setCategory('${cat.id}')" id="tab-${cat.id}" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
+                    cat.id === currentCategory 
+                    ? 'bg-teal-600 border-teal-500 text-white shadow-lg shadow-teal-900/30' 
+                    : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+                }">
+                    <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                    <span>${cat.name}</span>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function setCategory(catId) {
+            currentCategory = catId;
+            currentOrganFilter = "";
+            document.getElementById('searchInput').value = "";
+            document.getElementById('sectionHeader').classList.add('hidden');
+            
+            // Update active state
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700';
+            });
+            const activeBtn = document.getElementById(`tab-${catId}`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border bg-teal-600 border-teal-500 text-white shadow-lg shadow-teal-900/30';
+            }
+
+            // Reset organ buttons
+            document.querySelectorAll('.organ-btn').forEach(b => {
+                b.className = 'organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all';
+            });
+
+            renderMedicines();
+        }
+
+        function filterByOrgan(organName) {
+            currentOrganFilter = organName;
+            currentCategory = "all";
+            document.getElementById('searchInput').value = "";
+
+            // Highlight active organ button
+            document.querySelectorAll('.organ-btn').forEach(b => {
+                if (b.innerText === organName || (organName === 'الأذن والجيوب الأنفية' && b.innerText.includes('الأذن'))) {
+                    b.className = 'organ-btn px-2.5 py-1 rounded-lg text-xs bg-teal-600 border border-teal-500 text-white font-bold transition-all';
+                } else {
+                    b.className = 'organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all';
+                }
+            });
+
+            // Reset category tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700';
+            });
+            document.getElementById('tab-all').className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border bg-teal-600 border-teal-500 text-white shadow-lg shadow-teal-900/30';
+
+            // Show section header info
+            const header = document.getElementById('sectionHeader');
+            const title = document.getElementById('sectionTitle');
+            header.classList.remove('hidden');
+            title.innerHTML = `<i data-lucide="map-pin" class="w-4 h-4 inline-block ml-1 text-teal-400"></i> الأدوية الأنسب لعلاج التهابات: <strong class="text-white text-sm">${organName}</strong>`;
+            lucide.createIcons();
+
+            renderMedicines();
+        }
+
+        function resetFilters() {
+            currentOrganFilter = "";
+            document.getElementById('sectionHeader').classList.add('hidden');
+            document.querySelectorAll('.organ-btn').forEach(b => {
+                b.className = 'organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all';
+            });
+            setCategory('all');
+        }
+
+        function handleSearch() {
+            currentOrganFilter = "";
+            document.getElementById('sectionHeader').classList.add('hidden');
+            document.querySelectorAll('.organ-btn').forEach(b => {
+                b.className = 'organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all';
+            });
+            renderMedicines();
+        }
+
+        function renderMedicines() {
+            const container = document.getElementById('medicinesContainer');
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            let filtered = medicinesData;
+
+            // 1. Category Filter
+            if (currentCategory !== "all") {
+                filtered = filtered.filter(m => m.type === currentCategory);
+            }
+
+            // 2. Organ Filter
+            if (currentOrganFilter) {
+                filtered = filtered.filter(m => m.organs && m.organs.includes(currentOrganFilter));
+            }
+
+            // 3. Search Term Filter
+            if (searchTerm) {
+                filtered = filtered.filter(m => 
+                    m.name.toLowerCase().includes(searchTerm) ||
+                    m.indications.toLowerCase().includes(searchTerm) ||
+                    m.categoryAr.toLowerCase().includes(searchTerm) ||
+                    (m.organs && m.organs.some(o => o.toLowerCase().includes(searchTerm)))
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-slate-800/50 border border-slate-700/60 rounded-2xl">
+                        <i data-lucide="info" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
+                        <p class="text-slate-300 text-sm font-semibold">لم يتم العثور على أدوية مطابقة</p>
+                        <p class="text-slate-500 text-xs mt-1">جرب البحث بكلمات أخرى أو اختر قسماً من الأعلى</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map(m => {
+                const isBestFit = currentOrganFilter && m.bestFor && m.bestFor.includes(currentOrganFilter);
+                return `
+                    <div class="bg-slate-800 border ${isBestFit ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-slate-700/80'} hover:border-slate-600 rounded-2xl p-4 shadow-md transition-all">
+                        <div class="flex items-start justify-between gap-3 mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl ${isBestFit ? 'bg-teal-600 text-white' : 'bg-slate-700 text-teal-400'} flex items-center justify-center shrink-0">
+                                    <i data-lucide="${m.icon || 'pill'}" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-sm sm:text-base">${m.name}</h3>
+                                    <span class="inline-block bg-slate-700 text-slate-300 text-[10px] font-semibold px-2 py-0.5 rounded-full mt-0.5">
+                                        ${m.categoryAr}
+                                    </span>
+                                </div>
+                            </div>
+                            ${isBestFit ? `
+                                <span class="bg-teal-500/20 text-teal-300 border border-teal-500/40 text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 animate-pulse">
+                                    <i data-lucide="sparkles" class="w-3 h-3"></i> الأنسب لهذا العضو
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <div class="space-y-2 text-xs border-t border-slate-700/60 pt-2.5 mt-2">
+                            <div>
+                                <span class="text-teal-400 font-bold block mb-0.5">الجرعة المضبوطة:</span>
+                                <p class="text-slate-200 bg-slate-900/60 p-2 rounded-lg leading-relaxed border-r-2 border-teal-500">${m.dose}</p>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 font-bold block mb-0.5">الاستخدامات الأساسية:</span>
+                                <p class="text-slate-300 leading-relaxed">${m.indications}</p>
+                            </div>
+                            ${m.notes ? `
+                                <div class="bg-slate-900/30 p-2 rounded-lg border border-slate-700/50">
+                                    <span class="text-amber-400/90 font-bold text-[11px] block">ملاحظات سريرية:</span>
+                                    <p class="text-slate-400 leading-relaxed text-[11px]">${m.notes}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Modal Controls
+        function toggleDonateModal() {
+            const modal = document.getElementById('donateModal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Copy Clipboard Helper
+        function copyToClipboard(text, btnId) {
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById(btnId);
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> تم النسخ`;
+                btn.classList.replace('bg-slate-700', 'bg-teal-600');
+                btn.classList.replace('text-teal-400', 'text-white');
+                lucide.createIcons();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.className = "px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-teal-400 rounded-lg flex items-center gap-1";
+                    lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        // Run on load
+        window.onload = init;
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
