@@ -1,4 +1,4 @@
-const CACHE_NAME = 'med-guide-v1';
+const CACHE_NAME = 'med-guide-dr-ali-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
