@@ -1,1 +1,0 @@
-# med-guide-dr-ali 
