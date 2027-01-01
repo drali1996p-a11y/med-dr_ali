@@ -1,160 +1,288 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل الأدوية الشامل</title>
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#0d9488">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
-        body {
-            font-family: 'Cairo', sans-serif;
-        }
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: #1e293b;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #0d9488;
-            border-radius: 3px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل الأدوية الشامل | د. علي صادق خليل</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --p: #0f766e; --p-dark: #115e59; --p-light: #ccfbf1;
+      --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+      --danger: #dc2626; --warn: #d97706; --ok: #16a34a; --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+    header { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; padding: 20px 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    header h1 { font-size: 1.7rem; font-weight: 800; }
+    header p { font-size: 0.92rem; opacity: 0.95; margin-top: 4px; }
+    .header-actions { margin-top: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn { border: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+    .btn-gold { background: #f59e0b; color: #fff; }
+    .btn-gold:hover { background: #d97706; }
+    .btn-p { background: var(--p); color: #fff; }
+    .btn-p:hover { background: var(--p-dark); }
+    .btn-outline { background: #fff; color: var(--p); border: 1.5px solid var(--p); }
+
+    .disclaimer { max-width: 1200px; margin: 14px auto; background: #fef3c7; border-right: 4px solid #f59e0b; padding: 10px 14px; border-radius: 8px; font-size: 0.86rem; color: #78350f; }
+
+    /* Navigation Tabs */
+    .main-nav { max-width: 1200px; margin: 14px auto; padding: 0 12px; display: flex; gap: 8px; overflow-x: auto; }
+    .nav-tab { flex: 1; min-width: 145px; padding: 12px 10px; background: #fff; border: 2px solid var(--border); border-radius: 12px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.2s; color: var(--text); font-size: 0.92rem; }
+    .nav-tab.active { background: var(--p); color: #fff; border-color: var(--p); box-shadow: 0 4px 10px rgba(15,118,110,0.25); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
+    .section-view { display: none; }
+    .section-view.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Search & Categories */
+    .search-box { width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem; margin-bottom: 12px; outline: none; }
+    .search-box:focus { border-color: var(--p); }
+    .cats-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .cat-btn { padding: 6px 13px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
+    .cat-btn.active { background: var(--p); color: #fff; border-color: var(--p); }
+
+    /* Drug Grid */
+    .drugs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .drug-card { background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .drug-card.best { border: 2px solid #16a34a; background: #f0fdf4; }
+    .drug-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .drug-title { font-size: 1.08rem; font-weight: 800; color: var(--p-dark); }
+    .drug-en { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; background: var(--p-light); color: var(--p-dark); white-space: nowrap; }
+    .badge-best { background: #16a34a; color: #fff; margin-bottom: 6px; display: inline-block; }
+    .drug-info p { font-size: 0.88rem; margin-bottom: 6px; }
+    .drug-warn { background: #fef2f2; color: #991b1b; padding: 7px 10px; border-radius: 8px; font-size: 0.82rem; margin-top: 6px; }
+    .card-footer { margin-top: 10px; display: flex; justify-content: flex-end; }
+    .add-interact-btn { font-size: 0.8rem; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--p); background: #fff; color: var(--p); cursor: pointer; font-weight: 700; }
+    .add-interact-btn.added { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+    /* Body Map */
+    .body-layout { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 850px) { .body-layout { grid-template-columns: 1fr; } }
+    .body-panel { background: #fff; padding: 16px; border-radius: 16px; border: 1px solid var(--border); text-align: center; position: relative; }
+    .body-svg { width: 100%; max-width: 310px; height: auto; user-select: none; }
+    .organ-shape { cursor: pointer; transition: all 0.2s; opacity: 0.82; }
+    .organ-shape:hover { opacity: 1; filter: drop-shadow(0 0 6px rgba(15,118,110,0.6)); transform: scale(1.02); transform-box: fill-box; transform-origin: center; }
+    .organ-shape.active { opacity: 1; stroke: #facc15 !important; stroke-width: 3px !important; filter: drop-shadow(0 0 10px rgba(234,179,8,0.8)); }
+    .organ-tooltip { position: fixed; background: #0f172a; color: #fff; padding: 5px 10px; border-radius: 6px; font-size: 0.82rem; pointer-events: none; display: none; z-index: 999; font-weight: 700; }
+    .organ-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .organ-chip { padding: 4px 10px; border-radius: 14px; font-size: 0.78rem; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-weight: 700; }
+    .organ-chip.active { background: var(--p); color: #fff; border-color: var(--p); }
+
+    /* Interactions */
+    .panel-box { background: #fff; padding: 18px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .selected-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; min-height: 36px; }
+    .tag-pill { background: var(--p-light); color: var(--p-dark); padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; gap: 8px; }
+    .tag-pill button { background: #dc2626; color: #fff; border: none; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-weight: bold; line-height: 1; }
+    .interact-result { padding: 14px; border-radius: 12px; margin-bottom: 10px; border-right: 5px solid; }
+    .res-danger { background: #fef2f2; border-color: #dc2626; color: #7f1d1d; }
+    .res-warn { background: #fffbeb; border-color: #d97706; color: #78350f; }
+    .res-info { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; }
+    .res-ok { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+
+    /* Calculators */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .calc-card { background: #fff; padding: 18px; border-radius: 16px; border: 1px solid var(--border); }
+    .calc-card h3 { color: var(--p-dark); margin-bottom: 12px; border-bottom: 2px solid var(--p-light); padding-bottom: 6px; font-size: 1.08rem; }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-row input, .form-row select { width: 100%; padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; }
+    .calc-out { margin-top: 12px; padding: 12px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; font-size: 0.92rem; display: none; }
+    .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .sub-tab { padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-size: 0.82rem; font-weight: 700; }
+    .sub-tab.active { background: var(--p); color: #fff; border-color: var(--p); }
+
+    /* Modal */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-body { background: #fff; max-width: 440px; width: 100%; border-radius: 16px; padding: 20px; position: relative; }
+    .pay-row { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 10px; border-radius: 10px; margin-top: 8px; border: 1px solid var(--border); }
+  </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col pb-20">
+<body>
 
-    <!-- Header -->
-    <header class="bg-slate-800/90 backdrop-blur-md border-b border-slate-700 sticky top-0 z-40 px-4 py-3 shadow-lg">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center shadow-md shadow-teal-900/30">
-                    <i data-lucide="pill" class="w-6 h-6 text-white animate-pulse"></i>
-                </div>
-                <div>
-                    <h1 class="text-lg font-extrabold text-teal-400 leading-tight">دليل الأدوية الشامل</h1>
-                    <p class="text-[10px] text-slate-400">إعداد وتصميم: علي صادق خليل عبدالله</p>
-                </div>
-            </div>
-            <button onclick="toggleDonateModal()" class="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-lg text-xs transition-all shadow-md">
-                <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
-                <span>دعم وتبرع</span>
-            </button>
+<header>
+  <h1>💊 دليل الأدوية الشامل</h1>
+  <p>إعداد وتصميم: <strong>علي صادق خليل عبدالله</strong> | قاعدة بيانات موسّعة، تداخلات، مجسم تشريحي، وحاسبات طبية</p>
+  <div class="header-actions">
+    <button class="btn btn-gold" onclick="document.getElementById('donateModal').classList.add('open')">☕ دعم وتطوير الدليل</button>
+    <span class="btn" style="background:rgba(255,255,255,0.2); color:#fff; cursor:default;" id="drugCountBadge">...</span>
+  </div>
+</header>
+
+<div class="disclaimer">
+  ⚠️ <strong>إخلاء مسؤولية طبي:</strong> هذا الدليل والأدوات الحسابية وفاحص التداخلات مخصصة للأغراض التعليمية والإرشادية للكوادر والطلبة فقط، ولا تغني عن استشارة الطبيب المختص أو الصيدلي قبل وصف أو تعديل أي علاج.
+</div>
+
+<nav class="main-nav">
+  <button class="nav-tab active" onclick="switchTab('drugs', this)">📚 قاعدة الأدوية</button>
+  <button class="nav-tab" onclick="switchTab('body', this)">🧍 المجسم التشريحي</button>
+  <button class="nav-tab" onclick="switchTab('interactions', this)">⚡ التداخلات الدوائية (<span id="intBadge">0</span>)</button>
+  <button class="nav-tab" onclick="switchTab('calculators', this)">🧮 الحاسبات الطبية</button>
+</nav>
+
+<main class="container">
+
+  <!-- 1. قسم قاعدة الأدوية -->
+  <section id="tab-drugs" class="section-view active">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث باسم الدواء بالعربي أو الإنجليزي أو الاستخدام (مثال: ضغط، ديدان، ميتفورمين...)" oninput="renderDrugs()">
+    <div id="catsWrap" class="cats-wrap"></div>
+    <div id="drugsGrid" class="drugs-grid"></div>
+  </section>
+
+  <!-- 2. قسم المجسم التشريحي -->
+  <section id="tab-body" class="section-view">
+    <div class="body-layout">
+      <div class="body-panel">
+        <h3 style="color:var(--p-dark); margin-bottom:6px;">أشّر أو انقر على العضو</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">تظهر الأدوية المناسبة للجزء المختار تلقائياً</p>
+        <div id="organTooltip" class="organ-tooltip"></div>
+
+        <!-- مجسم تشريحي SVG -->
+        <svg class="body-svg" viewBox="0 0 300 580" xmlns="http://www.w3.org/2000/svg">
+          <!-- هالة الجلد والأنسجة الخارجية (Skin) -->
+          <path id="org-skin" class="organ-shape" data-organ="skin" data-label="الجلد والأنسجة الرخوة"
+            d="M150,15 C172,15 186,32 186,58 C186,74 176,88 168,94 L172,110 L225,130 C242,138 250,156 254,185 L268,285 C270,298 255,304 246,294 L224,200 L215,280 L224,420 L216,555 C215,568 194,568 192,554 L184,415 L164,315 L136,315 L116,415 L108,554 C106,568 85,568 84,555 L76,420 L85,280 L76,200 L54,294 C45,304 30,298 32,285 L46,185 C50,156 58,138 75,130 L128,110 L132,94 C124,88 114,74 114,58 C114,32 128,15 150,15 Z"
+            fill="#fde68a" stroke="#d97706" stroke-width="2" />
+
+          <!-- العمود الفقري والمفاصل (Joints & Spine) -->
+          <g id="org-joints" class="organ-shape" data-organ="joints" data-label="المفاصل والعمود الفقري">
+            <rect x="145" y="108" width="10" height="190" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="94" cy="146" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <circle cx="206" cy="146" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <circle cx="105" cy="422" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <circle cx="195" cy="422" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+          </g>
+
+          <!-- الدماغ والأعصاب (Brain) -->
+          <path id="org-brain" class="organ-shape" data-organ="brain" data-label="الدماغ والجملة العصبية والنفسية"
+            d="M123,46 C123,26 177,26 177,46 C177,58 167,63 150,62 C133,63 123,58 123,46 Z"
+            fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+
+          <!-- الأنف والأذن والحنجرة (ENT) -->
+          <g id="org-ent" class="organ-shape" data-organ="ent" data-label="الأنف والأذن والحنجرة">
+            <circle cx="114" cy="58" r="6" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+            <circle cx="186" cy="58" r="6" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+            <path d="M144,64 L156,64 L154,108 L146,108 Z" fill="#fdba74" stroke="#9a3412" stroke-width="1.5"/>
+            <polygon points="150,55 144,66 156,66" fill="#fb923c" stroke="#9a3412" stroke-width="1"/>
+          </g>
+
+          <!-- الصدر والرئتان (Lungs) -->
+          <g id="org-lungs" class="organ-shape" data-organ="lungs" data-label="الصدر والجهاز التنفسي">
+            <path d="M144,126 C120,126 102,152 102,188 C102,206 116,214 140,208 L144,126 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M156,126 C180,126 198,152 198,188 C198,206 184,214 160,208 L156,126 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+          </g>
+
+          <!-- القلب والأوعية (Heart) -->
+          <path id="org-heart" class="organ-shape" data-organ="heart" data-label="القلب والأوردة والضغط"
+            d="M152,154 C144,142 128,148 130,164 C132,178 152,194 156,196 C160,194 176,178 176,162 C176,148 160,142 152,154 Z"
+            fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+
+          <!-- الباطنية والهضمية والديدان (Stomach/GI) -->
+          <g id="org-stomach" class="organ-shape" data-organ="stomach" data-label="الباطنية والجهاز الهضمي والديدان">
+            <path d="M146,212 C174,212 186,232 174,248 C162,258 130,254 126,236 C124,222 134,212 146,212 Z" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+            <rect x="116" y="256" width="68" height="44" rx="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+          </g>
+
+          <!-- الجهاز البولي والتناسلي (Urinary) -->
+          <g id="org-urinary" class="organ-shape" data-organ="urinary" data-label="الكلى والجهاز البولي والتناسلية">
+            <ellipse cx="122" cy="240" rx="8" ry="13" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5"/>
+            <ellipse cx="178" cy="240" rx="8" ry="13" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5"/>
+            <path d="M138,304 C138,296 162,296 162,304 C162,320 154,328 150,330 C146,328 138,320 138,304 Z" fill="#c084fc" stroke="#6b21a8" stroke-width="2"/>
+          </g>
+
+          <!-- الجهاز المناعي واللمفاوي (Immune) -->
+          <g id="org-immune" class="organ-shape" data-organ="immune" data-label="الجهاز المناعي والدم">
+            <circle cx="132" cy="116" r="6" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+            <circle cx="168" cy="116" r="6" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+            <ellipse cx="186" cy="222" rx="9" ry="6" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
+            <circle cx="134" cy="316" r="5" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+            <circle cx="166" cy="316" r="5" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+          </g>
+        </svg>
+
+        <div id="organChips" class="organ-chips"></div>
+      </div>
+
+      <div>
+        <div class="panel-box" style="margin-bottom:12px;">
+          <h3 id="selectedOrganTitle" style="color:var(--p-dark);">اختر عضواً من المجسم</h3>
+          <p id="selectedOrganDesc" style="font-size:0.88rem; color:var(--muted);">انقر على الدماغ، القلب، الرئتين، المعدة، الكلى، المفاصل، الجلد، الأنف والأذن، أو الغدد المناعية لعرض الأدوية المناسبة.</p>
         </div>
-    </header>
+        <div id="organDrugsGrid" class="drugs-grid"></div>
+      </div>
+    </div>
+  </section>
 
-    <main class="max-w-4xl mx-auto w-full px-4 py-4 flex-1">
-        <!-- Disclaimer Banner -->
-        <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 mb-5 flex items-start gap-3">
-            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
-            <div class="text-xs text-amber-200/90 leading-relaxed">
-                <strong class="text-amber-400">تنبيه هام وإخلاء مسؤولية:</strong>
-                المعلومات والجرعات الواردة في هذا التطبيق هي لأغراض تعليمية وإرشادية فقط. يجب استشارة الطبيب المختص أو الصيدلي قبل تناول أي دواء.
-            </div>
+  <!-- 3. قسم التداخلات الدوائية -->
+  <section id="tab-interactions" class="section-view">
+    <div class="panel-box">
+      <h2 style="color:var(--p-dark); font-size:1.25rem; margin-bottom:6px;">⚡ فاحص التداخلات الدوائية المتعددة</h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">اختر دواءين أو أكثر (أو أضفهم مباشرة من بطاقات الأدوية) لتحديد وجود تداخل دوائي ودرجة خطورته.</p>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="interactSelect" class="search-box" style="flex:1; margin:0; min-width:220px;"></select>
+        <button class="btn btn-p" onclick="addSelectedFromDropdown()">+ إضافة للفحص</button>
+        <button class="btn btn-outline" onclick="clearInteractions()">مسح الكل</button>
+      </div>
+
+      <div id="selectedTags" class="selected-tags"></div>
+      <div id="interactionResults"></div>
+    </div>
+  </section>
+
+  <!-- 4. قسم الحاسبات الطبية -->
+  <section id="tab-calculators" class="section-view">
+    <div class="calc-grid">
+
+      <!-- حاسبة العمر -->
+      <div class="calc-card">
+        <h3>🎂 حاسبة العمر الدقيقة</h3>
+        <div class="form-row">
+          <label>تاريخ الميلاد:</label>
+          <input type="date" id="dobInput">
+        </div>
+        <button class="btn btn-p" style="width:100%" onclick="calcAge()">احسب العمر</button>
+        <div id="ageOut" class="calc-out"></div>
+      </div>
+
+      <!-- حاسبة الجرعات (شرابات، فيالات، أمبولات، مغذيات) -->
+      <div class="calc-card">
+        <h3>💉 حاسبة الجرعات والمغذيات</h3>
+        <div class="sub-tabs">
+          <button class="sub-tab active" onclick="switchDoseTab('syrup', this)">الشراب (ml)</button>
+          <button class="sub-tab" onclick="switchDoseTab('vial', this)">الفيال (Vial)</button>
+          <button class="sub-tab" onclick="switchDoseTab('amp', this)">الأمبول (Ampoule)</button>
+          <button class="sub-tab" onclick="switchDoseTab('iv', this)">المغذيات (IV)</button>
         </div>
 
-        <!-- Search Bar -->
-        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 shadow-xl mb-6">
-            <div class="relative">
-                <i data-lucide="search" class="absolute right-3.5 top-3.5 text-slate-400 w-5 h-5"></i>
-                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ابحث عن دواء (علمي/تجاري) أو عضو أو موقع الالتهاب..." class="w-full bg-slate-900 border border-slate-600 rounded-xl py-3 pr-11 pl-4 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all">
-            </div>
-
-            <!-- Smart Organ Filter for Infections -->
-            <div class="mt-4 pt-3 border-t border-slate-700/60">
-                <p class="text-xs text-slate-400 font-semibold mb-2 flex items-center gap-1.5">
-                    <i data-lucide="activity" class="w-3.5 h-3.5 text-teal-400"></i>
-                    ابحث حسب موقع الالتهاب (الأنسب للعضو):
-                </p>
-                <div class="flex flex-wrap gap-1.5" id="organFilters">
-                    <button onclick="filterByOrgan('الصدر والرئتين')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الصدر والرئتين</button>
-                    <button onclick="filterByOrgan('المسالك البولية')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">المسالك البولية</button>
-                    <button onclick="filterByOrgan('الحلق واللوزتين')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الحلق واللوزتين</button>
-                    <button onclick="filterByOrgan('الجلد والأنسجة')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الجلد والأنسجة</button>
-                    <button onclick="filterByOrgan('الأسنان واللثة')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الأسنان واللثة</button>
-                    <button onclick="filterByOrgan('الأذن والجيوب الأنفية')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">الأذن والجيوب</button>
-                    <button onclick="filterByOrgan('الجهاز الهضمي والبطن')" class="organ-btn px-2.5 py-1 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-300 transition-all">البطن والأمعاء</button>
-                </div>
-            </div>
+        <!-- الشراب -->
+        <div id="dose-syrup" class="dose-pane">
+          <div class="form-row"><label>وزن الطفل/المريض (كغ):</label><input type="number" id="sWeight" placeholder="مثال: 15"></div>
+          <div class="form-row"><label>الجرعة المطلوبة للوزن (ملغ/كغ):</label><input type="number" id="sMgKg" placeholder="مثال: 15 للباراسيتامول"></div>
+          <div style="display:flex; gap:8px;">
+            <div class="form-row" style="flex:1"><label>تركيز الشراب (ملغ):</label><input type="number" id="sConcMg" value="250"></div>
+            <div class="form-row" style="flex:1"><label>في كل (مل):</label><input type="number" id="sConcMl" value="5"></div>
+          </div>
+          <button class="btn btn-p" style="width:100%" onclick="calcSyrup()">احسب حجم الشراب</button>
         </div>
 
-        <!-- Section Navigation Tabs -->
-        <div class="flex overflow-x-auto gap-2 pb-3 mb-6 custom-scroll scroll-smooth" id="categoryTabs">
-            <!-- Dynamic Category Buttons -->
+        <!-- الفيال -->
+        <div id="dose-vial" class="dose-pane" style="display:none;">
+          <div class="form-row"><label>قوة الفيال الكلية (ملغ - مثال: 1 جم = 1000):</label><input type="number" id="vTotal" value="1000"></div>
+          <div class="form-row"><label>حجم المذيب المضاف للفيال (مل):</label><input type="number" id="vDiluent" value="10"></div>
+          <div class="form-row"><label>الجرعة المطلوبة للمريض (ملغ):</label><input type="number" id="vNeed" placeholder="مثال: 500"></div>
+          <button class="btn btn-p" style="width:100%" onclick="calcVial()">احسب السحب من الفيال</button>
         </div>
 
-        <!-- Section Header Info -->
-        <div id="sectionHeader" class="mb-4 hidden">
-            <div class="bg-gradient-to-r from-teal-900/40 to-slate-800/80 border border-teal-500/30 rounded-xl p-3 flex items-center justify-between">
-                <span id="sectionTitle" class="text-sm font-bold text-teal-300"></span>
-                <button onclick="resetFilters()" class="text-xs text-slate-400 hover:text-teal-400 underline">عرض الكل</button>
-            </div>
-        </div>
-
-        <!-- Medicines List -->
-        <div id="medicinesContainer" class="space-y-4">
-            <!-- Cards generated dynamically -->
-        </div>
-    </main>
-
-    <!-- Bottom App Footer / Copyright -->
-    <footer class="bg-slate-800 border-t border-slate-700 py-4 px-4 text-center text-xs text-slate-400 fixed bottom-0 left-0 right-0 z-30">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 justify-center">
-                <i data-lucide="copyright" class="w-3.5 h-3.5 text-teal-500"></i>
-                <span>حقوق النشر محفوظة © ٢٠٢٦ - <strong>علي صادق خليل عبدالله</strong></span>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="bg-teal-500/10 text-teal-400 border border-teal-500/30 px-2 py-0.5 rounded text-[10px] font-bold">تطبيق مجاني 100%</span>
-                <span class="text-slate-500">|</span>
-                <button onclick="toggleDonateModal()" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
-                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-amber-400"></i> دعم التطبيق
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Donate Modal -->
-    <div id="donateModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
-            <button onclick="toggleDonateModal()" class="absolute top-4 left-4 text-slate-400 hover:text-slate-100 p-1.5 rounded-lg bg-slate-700/50">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <div class="text-center mb-5">
-                <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i data-lucide="heart" class="w-6 h-6 fill-current"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-100">دعم وتبرع لتطوير التطبيق</h3>
-                <p class="text-xs text-slate-400 mt-1">تطبيق مجاني ومستمر بفضل دعمكم. يمكنك المساهمة عبر:</p>
-            </div>
-
-            <div class="space-y-3.5">
-                <!-- Method 1: Zain Cash -->
-                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-red-600/10 flex items-center justify-center text-red-500 font-bold text-xs">Z</div>
-                        <div>
-                            <p class="text-xs text-slate-400">زين كاش / الدعم 1</p>
-                            <p id="num1" class="text-sm font-bold text-slate-200">07724731115</p>
-                        </div>
-                    </div>
-                    <button onclick="copyToClipboard('07724731115', 'btnCopy1')" id="btnCopy1" class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-teal-400 rounded-lg flex items-center gap-1">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
-                    </button>
-                </div>
-
-                <!-- Method 2: AsiaHawala -->
-                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400 font-bold text-xs">A</div>
-                        <div>
-                            <p class="text-xs text-slate-400">آسيا حوالة / الدعم 2</p>
+        <!-- الأمبول -->
+        <div id="dose-amp" class="dose-pane" style="display:none;">
+          <div class="form-row"><label>تركيز الأمبول الكلي (ملغ):</label><input type="number" id="aMg" placeholder="مثال: 80"></div>
+          <div class="form-row"><label>حجم السائل في الأمبول (مل):</label><input type="number"0">آسيا حوالة / الدعم 2</p>
                             <p id="num2" class="text-sm font-bold text-slate-200">07515154470</p>
                         </div>
                     </div>
