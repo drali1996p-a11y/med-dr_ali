@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="دليل الأدوية الشامل - صنع بكل فخر في العراق على يد تقني المختبرات الطبية علي صادق البياتي">
+    <title>دليل الأدوية الشامل | علي صادق البياتي</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & Aref Ruqaa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        signature: ['"Aref Ruqaa"', 'serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        medblue: {
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        if (localStorage.getItem('drugGuide_darkMode') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: 90px;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.18); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.14); }
+            65% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-flex;
+            transform-origin: center;
+        }
+        .glass-header { background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%); }
+        .dark .glass-header { background: linear-gradient(135deg, #0f3f3c 0%, #0c4a6e 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-teal-100 selection:text-teal-900 transition-colors duration-200">
+
+    <!-- إشعار عائم (Toast) -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden bg-slate-900 dark:bg-slate-800 text-white px-5 py-2.5 rounded-full shadow-xl border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="glass-header text-white sticky top-0 z-40 shadow-lg rounded-b-3xl">
+        <div class="max-w-3xl mx-auto px-4 pt-4 pb-5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-11 h-11 shrink-0 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-inner overflow-hidden">
+                        <img src="icon-192.png" alt="أيقونة التطبيق" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fa-solid fa-capsules text-2xl text-white hidden"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h1 class="text-base sm:text-xl font-extrabold tracking-tight">دليل الأدوية الشامل</h1>
+                            <span class="bg-emerald-400/90 text-emerald-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm">
+                                مجاني 100%
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-teal-100 font-medium">تقني المختبرات الطبية: علي صادق البياتي</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي" class="w-9 h-9 bg-white/20 hover:bg-white/30 active:scale-95 transition border border-white/30 backdrop-blur-md rounded-xl flex items-center justify-center shadow-sm">
+                        <i id="darkModeIcon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                    <button onclick="openDonateModal()" class="bg-white/20 hover:bg-white/30 active:scale-95 transition border border-white/30 backdrop-blur-md px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                        <span class="animate-heartbeat">
+                            <svg viewBox="0 0 100 90" class="w-5 h-5 drop-shadow" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="ih-hdr">
+                                        <path d="M50 84 C50 84 6 56 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 56 50 84 50 84 Z"/>
+                                    </clipPath>
+                                </defs>
+                                <g clip-path="url(#ih-hdr)">
+                                    <rect x="0" y="0" width="100" height="31" fill="#CE1126"/>
+                                    <rect x="0" y="31" width="100" height="27" fill="#FFFFFF"/>
+                                    <text x="50" y="49" text-anchor="middle" fill="#007A3D" font-size="13" font-weight="800" font-family="Cairo, sans-serif">الله أكبر</text>
+                                    <rect x="0" y="58" width="100" height="32" fill="#000000"/>
+                                </g>
+                                <path d="M50 84 C50 84 6 56 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 56 50 84 50 84 Z" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="3.5"/>
+                            </svg>
+                        </span>
+                        <span class="hidden sm:inline">دعم التطبيق</span>
+                        <span class="sm:hidden">دعم</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط البحث الذكي -->
+            <div class="mt-4 relative">
+                <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-teal-700 dark:text-teal-400 text-sm"></i>
+                </div>
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    oninput="handleSearch()"
+                    placeholder="ابحث بالاسم العربي أو الإنجليزي، التخصص، العرض، أو المادة..."
+                    class="w-full bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm font-medium pr-10 pl-10 py-3.5 rounded-2xl shadow-md focus:outline-none focus:ring-4 focus:ring-teal-300/50 transition"
+                >
+                <button id="clearSearchBtn" onclick="clearSearch()" aria-label="مسح البحث" class="hidden absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-circle-xmark text-base"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-3xl mx-auto px-4 mt-4 space-y-4">
+
+        <!-- بطاقة الهوية الوطنية والتواصل -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="animate-heartbeat shrink-0">
+                        <svg viewBox="0 0 100 90" class="w-7 h-7 drop-shadow-sm" aria-label="علم العراق على شكل قلب">
+                            <defs>
+                                <clipPath id="ih-home">
+                                    <path d="M50 84 C50 84 6 56 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 56 50 84 50 84 Z"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#ih-home)">
+                                <rect x="0" y="0" width="100" height="31" fill="#CE1126"/>
+                                <rect x="0" y="31" width="100" height="27" fill="#FFFFFF"/>
+                                <text x="50" y="49" text-anchor="middle" fill="#007A3D" font-size="13" font-weight="800" font-family="Cairo, sans-serif">الله أكبر</text>
+                                <rect x="0" y="58" width="100" height="32" fill="#000000"/>
+                            </g>
+                            <path d="M50 84 C50 84 6 56 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 56 50 84 50 84 Z" fill="none" stroke="rgba(15,118,110,0.35)" stroke-width="3"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">صنع بكل فخر في العراق</p>
+                        <p class="text-[11px] font-bold text-teal-700 dark:text-teal-400">على يد تقني المختبرات الطبية: علي صادق البياتي</p>
+                    </div>
+                </div>
+                <button onclick="openDonateModal()" class="text-[11px] font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 px-3 py-1.5 rounded-xl hover:bg-rose-100 transition">
+                    للتبرع والتواصل
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 rounded-xl px-3 py-2 border border-slate-100 dark:border-slate-700/60">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-envelope text-sky-600 dark:text-sky-400"></i>
+                        <a href="mailto:drali1996p@gmail.com" dir="ltr" class="font-mono font-bold text-slate-700 dark:text-slate-200 truncate hover:underline">drali1996p@gmail.com</a>
+                    </div>
+                    <button onclick="copyText('drali1996p@gmail.com', 'تم نسخ البريد الإلكتروني')" class="text-teal-700 dark:text-teal-400 font-bold shrink-0 mr-2 hover:underline">نسخ</button>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 rounded-xl px-3 py-2 border border-slate-100 dark:border-slate-700/60">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-credit-card text-amber-500"></i>
+                        <span class="font-bold text-slate-600 dark:text-slate-300">الكي كارد:</span>
+                        <span dir="ltr" class="font-mono font-extrabold text-slate-800 dark:text-white">4458686567</span>
+                    </div>
+                    <button onclick="copyText('4458686567', 'تم نسخ رقم الكي كارد')" class="text-teal-700 dark:text-teal-400 font-bold shrink-0 mr-2 hover:underline">نسخ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- إخلاء مسؤولية طبي -->
+        <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 dark:text-amber-400 mt-0.5 text-sm"></i>
+            <p class="text-[11px] sm:text-xs text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
+                <strong>تنويه طبي هام:</strong> هذا التطبيق مرجع تعليمي وإرشادي فقط. لا يُغني عن استشارة الطبيب المختص أو الصيدلي لتحديد الدواء والجرعة المناسبة لحالتك الصحية.
+            </p>
+        </div>
+
+        <!-- 1. الرئيسية والتصنيفات -->
+        <section id="view-home" class="space-y-5 fade-in">
+
+            <!-- بطاقتا الوصول السريع -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div onclick="switchTab('organs')" class="cursor-pointer bg-gradient-to-l from-teal-700 to-cyan-700 text-white rounded-2xl p-4 shadow-md hover:shadow-lg transition active:scale-[0.99] flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <span class="inline-block bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full">ميزة ذكية</span>
+                        <h2 class="text-sm font-bold">البحث حسب العضو المصاب</h2>
+                        <p class="text-[11px] text-teal-100 leading-snug">تحديد الأنسب لـ 10 أعضاء وأجهزة حيوية.</p>
+                    </div>
+                    <div class="w-11 h-11 shrink-0 rounded-2xl bg-white/15 flex items-center justify-center border border-white/20">
+                        <i class="fa-solid fa-lungs-virus text-xl"></i>
+                    </div>
+                </div>
+
+                <div onclick="switchTab('interactions')" class="cursor-pointer bg-gradient-to-l from-indigo-700 to-sky-700 text-white rounded-2xl p-4 shadow-md hover:shadow-lg transition active:scale-[0.99] flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <span class="inline-block bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full">أمان دوائي</span>
+                        <h2 class="text-sm font-bold">فاحص التفاعلات الدوائية</h2>
+                        <p class="text-[11px] text-indigo-100 leading-snug">تحقق من التداخلات الدوائية بين مئات الأدوية.</p>
+                    </div>
+                    <div class="w-11 h-11 shrink-0 rounded-2xl bg-white/15 flex items-center justify-center border border-white/20">
+                        <i class="fa-solid fa-scale-balanced text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التخصصات الدوائية -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-teal-700 dark:text-teal-400"></i>
+                        التخصصات الدوائية (<span id="catTotalCount">14</span>)
+                    </h2>
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleCategoriesExpand()" id="toggleCatBtn" class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:underline">طيّ الأقسام</button>
+                        <button onclick="resetCategoryFilter()" class="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline">عرض الكل</button>
+                    </div>
+                </div>
+
+                <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            </div>
+
+            <!-- شريط حالة النتائج -->
+            <div class="flex items-center justify-between pt-1">
+                <h3 id="resultsHeading" class="text-sm font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-pills text-medblue-600 dark:text-sky-400"></i>
+                    جميع الأدوية
+                </h3>
+                <span id="resultsCount" class="text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-full">0 دواء</span>
+            </div>
+
+            <!-- قائمة الأدوية -->
+            <div id="drugsList" class="space-y-3"></div>
+
+            <!-- زر عرض المزيد للأداء السلس -->
+            <div id="loadMoreWrap" class="hidden text-center pt-2">
+                <button onclick="loadMoreDrugs()" class="bg-white dark:bg-slate-900 border border-teal-600 text-teal-700 dark:text-teal-300 font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-sm hover:bg-teal-50 dark:hover:bg-teal-950/50 transition">
+                    عرض المزيد من الأدوية
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. الفلتر الذكي حسب العضو / الجهاز -->
+        <section id="view-organs" class="hidden space-y-4 fade-in">
+            <div class="bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+                <h2 class="text-base font-extrabold text-teal-900 dark:text-teal-300 flex items-center gap-2">
+                    <i class="fa-solid fa-heart-pulse text-teal-600 dark:text-teal-400"></i>
+                    اختر العضو أو الجهاز المصاب
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">تُعرض الأدوية الأنسب لهذا العضو أولاً بشارة <strong class="text-teal-700 dark:text-teal-300">★ الخيار الأنسب</strong>.</p>
+
+                <div id="organsChips" class="flex flex-wrap gap-2 mt-4"></div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <h3 id="organHeading" class="text-sm font-extrabold text-slate-800 dark:text-slate-100">الأدوية المناسبة</h3>
+                <span id="organCount" class="text-xs font-bold bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200 px-2.5 py-1 rounded-full">0 دواء</span>
+            </div>
+
+            <div id="organResultsList" class="space-y-3"></div>
+        </section>
+
+        <!-- 3. فاحص التفاعلات الدوائية -->
+        <section id="view-interactions" class="hidden space-y-4 fade-in">
+            <div class="bg-white dark:bg-slate-900 border border-indigo-100 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-scale-balanced text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">فاحص التفاعلات الدوائية الذكي</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">ابحث واختر دواءين للتحقق من وجود تداخلات دوائية أو تكرار علاجي.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="space-y-1.5">
+                        <label for="drugSelect1" class="block text-xs font-bold text-slate-600 dark:text-slate-300">الدواء الأول:</label>
+                        <input type="text" id="filterSelect1" oninput="filterInteractionDropdown(1)" placeholder="تصفية سريعة للدواء الأول..." class="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <select id="drugSelect1" onchange="checkDrugInteraction()" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="drugSelect2" class="block text-xs font-bold text-slate-600 dark:text-slate-300">الدواء الثاني:</label>
+                        <input type="text" id="filterSelect2" oninput="filterInteractionDropdown(2)" placeholder="تصفية سريعة للدواء الثاني..." class="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <select id="drugSelect2" onchange="checkDrugInteraction()" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+                    </div>
+                </div>
+
+                <button onclick="checkDrugInteraction()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 rounded-xl text-sm transition active:scale-[0.99] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <span>فحص التفاعل الآن</span>
+                </button>
+            </div>
+
+            <div id="interactionResult"></div>
+        </section>
+
+        <!-- 4. المفضلة -->
+        <section id="view-favorites" class="hidden space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-rose-500"></i>
+                    الأدوية المحفوظة في المفضلة
+                </h2>
+                <span id="favoritesCount" class="text-xs font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 px-2.5 py-1 rounded-full">0 دواء</span>
+            </div>
+
+            <div id="favoritesList" class="space-y-3"></div>
+        </section>
+
+        <!-- 5. عن التطبيق -->
+        <section id="view-about" class="hidden space-y-4 fade-in">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-2xl glass-header text-white flex items-center justify-center shadow-lg overflow-hidden">
+                    <img src="icon-192.png" alt="شعار التطبيق" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <i class="fa-solid fa-capsules text-3xl hidden"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">دليل الأدوية الشامل</h2>
+                    <span class="inline-block mt-1 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-xs font-bold px-3 py-1 rounded-full">
+                        مجاني بالكامل 100% • يعمل بدون إنترنت (PWA)
+                    </span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded-2xl">
+                    <span class="animate-heartbeat">
+                        <svg viewBox="0 0 100 90" class="w-6 h-6" aria-hidden="true">
+                            <defs>
+                                <clipPath id="ih-about">
+                                    <path d="M50 84 C50 84 6 56 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 56 50 84 50 84 Z"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#ih-about)">
+                                <rect x="0" y="0" width="100" height="31" fill="#CE1126"/>
+                                <rect x="0" y="31" width="100" height="27" fill="#FFFFFF"/>
+                                <text x="50" y="49" text-anchor="middle" fill="#007A3D" font-size="13" font-weight="800" font-family="Cairo, sans-serif">الله أكبر</text>
+                                <rect x="0" y="58" width="100" height="32" fill="#000000"/>
+                            </g>
+                        </svg>
+                    </span>
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">صنع بكل فخر في العراق</span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
+                    موسوعة دوائية عربية متكاملة تضم <strong id="aboutTotalDrugs">مئات</strong> الأدوية عبر <strong id="aboutTotalCats">14</strong> تخصصاً طبياً، مع البحث الذكي حسب العضو المصاب، وفاحص التداخلات الدوائية، وحفظ الأدوية المفضلة.
+                </p>
+
+                <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 max-w-md mx-auto space-y-2">
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">على يد تقني المختبرات الطبية</p>
+                    <p class="text-lg font-extrabold text-teal-800 dark:text-teal-300">علي صادق البياتي</p>
+                    <div class="py-1.5">
+                        <span class="font-signature text-2xl text-slate-800 dark:text-slate-100 border-b-2 border-teal-600/40 px-6 pb-1 inline-block">
+                            علي صادق البياتي
+                        </span>
+                    </div>
+                    <div class="pt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                        <p>للتبرع والتواصل عبر الإيميل: <a href="mailto:drali1996p@gmail.com" dir="ltr" class="font-mono font-bold text-sky-700 dark:text-sky-400 underline">drali1996p@gmail.com</a></p>
+                        <p>رقم الكي كارد (QiCard): <span dir="ltr" class="font-mono font-extrabold text-slate-900 dark:text-white">4458686567</span></p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold pt-2">
+                        © <span class="copyright-year">2027</span> جميع الحقوق محفوظة لـ علي صادق البياتي
+                    </p>
+                </div>
+
+                <button onclick="openDonateModal()" class="w-full max-w-md mx-auto bg-gradient-to-l from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold py-3.5 rounded-2xl shadow-md transition active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-hand-holding-heart text-lg"></i>
+                    <span>للتبرع ودعم تطوير التطبيق</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="mt-8 mb-4 text-center space-y-2 border-t border-slate-200 dark:border-slate-800 pt-5">
+            <div class="inline-flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-1.5 rounded-full shadow-sm">
+                <span class="animate-heartbeat">
+                    <svg viewBox="0 0 100 90" class="w-4 h-4" aria-hidden="true">
+                        <defs>
+                            <clipPath id="ih-ftr">
+                                <path d="M50 84 C50 84 6 56 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 56 50 84 50 84 Z"/>
+                            </clipPath>
+                        </defs>
+                        <g clip-path="url(#ih-ftr)">
+                            <rect x="0" y="0" width="100" height="31" fill="#CE1126"/>
+                            <rect x="0" y="31" width="100" height="27" fill="#FFFFFF"/>
+                            <text x="50" y="49" text-anchor="middle" fill="#007A3D" font-size="13" font-weight="800" font-family="Cairo, sans-serif">الله أكبر</text>
+                            <rect x="0" y="58" width="100" height="32" fill="#000000"/>
+                        </g>
+                    </svg>
+                </span>
+                <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300">صنع بكل فخر في العراق • مجاني 100%</span>
+            </div>
+            <p class="text-xs font-bold text-slate-600 dark:text-slate-400">
+                على يد تقني المختبرات الطبية: <span class="text-teal-800 dark:text-teal-300">علي صادق البياتي</span>
+            </p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                © <span class="copyright-year">2027</span> جميع الحقوق محفوظة
+            </p>
+            <p class="font-signature text-xl text-slate-700 dark:text-slate-300">علي صادق البياتي</p>
+        </footer>
+    </main>
+
+    <!-- نافذة تفاصيل الدواء -->
+    <div id="drugModal" onclick="if(event.target === this) closeDrugModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] overflow-y-auto fade-in border dark:border-slate-800">
+            <div class="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-5 py-4 flex items-center justify-between gap-2 z-10">
+                <div class="min-w-0">
+                    <span id="modalCategory" class="text-[10px] font-bold bg-teal-100 dark:bg-teal-900/70 text-teal-800 dark:text-teal-200 px-2.5 py-0.5 rounded-full inline-block"></span>
+                    <h3 id="modalDrugName" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1"></h3>
+                    <p id="modalDrugEn" dir="ltr" class="text-xs font-semibold text-slate-500 dark:text-slate-400 text-right"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="modalFavBtn" onclick="toggleFavoriteFromModal()" aria-label="حفظ في المفضلة" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center transition">
+                        <i class="fa-regular fa-heart text-slate-500"></i>
+                    </button>
+                    <button onclick="closeDrugModal()" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-5 space-y-3.5">
+                <div class="bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-800/60 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-sky-800 dark:text-sky-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-flask"></i> التصنيف العلمي:
+                    </p>
+                    <p id="modalScientific" class="text-sm font-bold text-sky-950 dark:text-sky-100 mt-1 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-teal-50 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-800/60 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-clock"></i> الجرعة المعتادة:
+                    </p>
+                    <p id="modalDose" class="text-sm font-bold text-teal-950 dark:text-teal-100 mt-1 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i> الملاحظات والتحذيرات السريرية:
+                    </p>
+                    <p id="modalNotes" class="text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-100 mt-1 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-700/70">
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">الأعضاء والأجهزة المرتبطة:</p>
+                    <div id="modalOrgans" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div id="modalTagsWrap" class="hidden bg-indigo-50/70 dark:bg-indigo-950/30 rounded-2xl p-3 border border-indigo-100 dark:border-indigo-900/50">
+                    <p class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">وسوم التداخلات: <span id="modalTags" dir="ltr" class="font-mono"></span></p>
+                </div>
+
+                <div class="text-center pt-1">
+                    <p class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold">يُصرف بوصفة طبية وتحت إشراف طبيب أو صيدلي</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة التبرع والتواصل -->
+    <div id="donateModal" onclick="if(event.target === this) closeDonateModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden fade-in border dark:border-slate-800">
+            <div class="bg-gradient-to-l from-teal-700 to-sky-700 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center">
+                        <img src="donate-icon.png" alt="دعم" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fa-solid fa-hand-holding-heart text-teal-700 text-xl hidden"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold">للتبرع والتواصل</h3>
+                        <p class="text-[11px] text-teal-100">صنع بكل فخر في العراق 🇮🇶</p>
+                    </div>
+                </div>
+                <button onclick="closeDonateModal()" aria-label="إغلاق" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-3">
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed text-center bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-100 dark:border-slate-700">
+                    التطبيق <strong>مجاني بالكامل 100%</strong>. تم تطويره على يد تقني المختبرات الطبية <strong>علي صادق البياتي</strong>. للتبرع أو التواصل والاقتراحات:
+                </p>
+
+                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-xs shadow-sm">Qi</div>
+                        <div>
+                            <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100">الكي كارد (QiCard)</p>
+                            <p dir="ltr" class="text-sm font-mono font-extrabold text-slate-700 dark:text-slate-200 inline-block">4458686567</p>
+                        </div>
+                    </div>
+                    <button onclick="copyText('4458686567', 'تم نسخ رقم الكي كارد')" class="bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-100 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-regular fa-copy ml-1"></i>نسخ
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-sky-600 text-white flex items-center justify-center text-base shadow-sm">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100">التواصل عبر الإيميل</p>
+                            <a href="mailto:drali1996p@gmail.com" dir="ltr" class="text-xs font-mono font-bold text-sky-700 dark:text-sky-400 truncate block hover:underline">drali1996p@gmail.com</a>
+                        </div>
+                    </div>
+                    <button onclick="copyText('drali1996p@gmail.com', 'تم نسخ البريد الإلكتروني')" class="shrink-0 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-100 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-regular fa-copy ml-1"></i>نسخ
+                    </button>
+                </div>
+
+                <p class="text-center text-[11px] text-teal-700 dark:text-teal-400 font-bold pt-2">
+                    شكراً جزيلاً لدعمكم الكريم، ونسأل الله الصحة والعافية للجميع 🤍
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center gap-1 text-teal-700 dark:text-teal-400 font-bold">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px]">الرئيسية</span>
+            </button>
+            <button onclick="switchTab('organs')" id="nav-organs" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
+                <i class="fa-solid fa-lungs-virus text-base"></i>
+                <span class="text-[10px]">الأعضاء</span>
+            </button>
+            <button onclick="switchTab('interactions')" id="nav-interactions" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
+                <i class="fa-solid fa-scale-balanced text-base"></i>
+                <span class="text-[10px]">التفاعلات</span>
+            </button>
+            <button onclick="switchTab('favorites')" id="nav-favorites" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
+                <i class="fa-solid fa-heart text-base"></i>
+                <span class="text-[10px]">المفضلة</span>
+            </button>
+            <button onclick="switchTab('about')" id="nav-about" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
+                <i class="fa-solid fa-circle-info text-base"></i>
+                <span class="text-[10px]">عن التطبيق</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ربط جميع ملفات الأدوية بالترتيب الصحيح (من 1 إلى 21) -->
+    <script src="drugs-1.js"></script>
+    <script src="drugs-2.js"></script>
+    <script src="drugs-3.js"></script>
+    <script src="drugs-4.js"></script>
+    <script src="drugs-5.js"></script>
+    <script src="drugs-6.js"></script>
+    <script src="drugs-7.js"></script>
+    <script src="drugs-8.js"></script>
+    <script src="drugs-9.js"></script>
+    <script src="drugs-10.js"></script>
+    <script src="drugs-11.js"></script>
+    <script src="drugs-12.js"></script>
+    <script src="drugs-13.js"></script>
+    <script src="drugs-14.js"></script>
+    <script src="drugs-15.js"></script>
+    <script src="drugs-16.js"></script>
+    <script src="drugs-17.js"></script>
+    <script src="drugs-18.js"></script>
+    <script src="drugs-19.js"></script>
+    <script src="drugs-20.js"></script>
+    <script src="drugs-21.js"></script>
+
+    <!-- منطق التطبيق ومحرك التفاعلات -->
+    <script>
+        const ORGAN_ICONS = {
+            brain: "fa-brain",
+            ent: "fa-ear-listen",
+            lung: "fa-lungs",
+            heart: "fa-heart-pulse",
+            gi: "fa-notes-medical",
+            endocrine: "fa-droplet",
+            urology: "fa-venus-mars",
+            joints: "fa-bone",
+            skin: "fa-hand-dots",
+            immune: "fa-shield-virus"
+        };
+
+        // قواعد التداخلات الدوائية الشاملة المبنية على interactionTags
+        const TAG_INTERACTION_RULES = [
+            { a: "nitrate", b: "pde5", level: "danger", title: "تداخل خطير جداً (ممنوع قطعياً)", desc: "الجمع بين النيترات وأدوية الضعف الجنسي (PDE5) يسبب هبوطاً حاداً ومميتاً في ضغط الدم." },
+            { a: "warfarin", b: "nsaid", level: "danger", title: "خطر نزيف معدي وجهازي شديد", desc: "مضادات الالتهاب (NSAIDs) ترفع خطر تقرح ونزيف المعدة وتضاعف خطورة النزف مع الوارفارين." },
+            { a: "anticoagulant", b: "nsaid", level: "danger", title: "ارتفاع خطر النزيف الهضمي", desc: "الدمج بين مميعات الدم ومسكنات NSAIDs يضاعف خطر نزيف الجهاز الهضمي؛ يُفضل الباراسيتامول." },
+            { a: "anticoagulant", b: "antiplatelet", level: "warn", title: "مضاعفة خطر النزيف", desc: "الجمع بين مضاد التخثر ومضاد الصفائح يرفع احتمالية النزيف بشدة؛ لا يُستخدم إلا بإشراف طبيب القلب مع حماية المعدة." },
+            { a: "warfarin", b: "azole", level: "danger", title: "ارتفاع مفرط في سيولة الدم (INR)", desc: "مضادات الفطريات (الأزول) تثبط استقلاب الوارفارين مما يرفع خطر النزيف الخطير." },
+            { a: "warfarin", b: "cyp_inhibitor", level: "danger", title: "تضاعف مفعول الوارفارين", desc: "هذا الدواء يثبط إنزيمات الكبد ويرفع مستوى الوارفارين بالدم؛ يتطلب مراقبة لصيقة لفحص INR." },
+            { a: "warfarin", b: "macrolide", level: "warn", title: "ارتفاع محتمل في سيولة الدم (INR)", desc: "المضادات الحيوية من فئة الماكرولايد قد ترفع تأثير الوارفارين وتزيد خطر النزف." },
+            { a: "warfarin", b: "sulfonamide", level: "danger", title: "ارتفاع حاد في INR", desc: "السلفوناميد (كالسيبتريم) يرفع تأثير الوارفارين بشكل ملحوظ ويزيد خطر النزيف." },
+            { a: "omeprazole", b: "clopidogrel", level: "warn", title: "نقص فعالية كلوبيدوغريل (بلافيكس)", desc: "أوميبرازول يثبط إنزيم تنشيط كلوبيدوغريل؛ يُفضل استبداله ببانتوبرازول أو فاموتيدين." },
+            { a: "allopurinol", b: "azathioprine", level: "danger", title: "تسمم خطير بنخاع العظم", desc: "ألوبيورينول يمنع تكسير أزاثيوبرين مما يرفع سميته لدرجة خطيرة جداً (تُخفض الجرعة بنسبة 75% أو يُمنع الجمع)." },
+            { a: "nsaid", b: "methotrexate", level: "danger", title: "سمية ميثوتريكسات الخطيرة", desc: "مسكنات NSAIDs تقلل طرح ميثوتريكسات كلوياً مما يرفع سميته على الدم والكلى." },
+            { a: "nsaid", b: "lithium", level: "danger", title: "ارتفاع سمية الليثيوم", desc: "مسكنات NSAIDs تقلل طرح الليثيوم عبر الكلى وترفع مستواه في الدم لمستويات سامة." },
+            { a: "raas_blocker", b: "lithium", level: "warn", title: "ارتفاع مستوى الليثيوم", desc: "أدوية الضغط من فئة ACEi/ARB قد ترفع تركيز الليثيوم بالدم؛ يُنصح بمراقبة مستواه." },
+            { a: "diuretic", b: "lithium", level: "danger", title: "خطر تسمم الليثيوم", desc: "مدرات البول تزيد امتصاص الليثيوم كلوياً وترفع سميته بشكل ملحوظ." },
+            { a: "ace_inhibitor", b: "arb", level: "danger", title: "ازدواجية حصار RAAS (ممنوع غالباً)", desc: "الجمع بين ACEi و ARB يرفع بشدة خطر هبوط الضغط، ارتفاع البوتاسيوم، والقصور الكلوي." },
+            { a: "raas_blocker", b: "potassium_sparing", level: "warn", title: "خطر ارتفاع بوتاسيوم الدم", desc: "الجمع بين أدوية الضغط (ACEi/ARB) ومدرات البول الحافظة للبوتاسيوم يرفع البوتاسيوم؛ يلزم فحص دوري." },
+            { a: "raas_blocker", b: "nsaid", level: "warn", title: "إضعاف خفض الضغط وخطر كلوي", desc: "المسكنات تقلل فعالية دواء الضغط وتزيد خطر إصابة الكلى الحادة خاصة مع مدرات البول." },
+            { a: "diuretic", b: "nsaid", level: "warn", title: "نقص مفعول المدر وإجهاد الكلى", desc: "مسكنات NSAIDs تعاكس إدرار البول وترفع احتمالية القصور الكلوي." },
+            { a: "serotonergic", b: "maoi", level: "danger", title: "متلازمة السيروتونين القاتلة (ممنوع)", desc: "يُمنع الجمع بين مثبطات MAO وأي دواء رافع للسيروتونين؛ يجب الفصل بـ 14 يوماً." },
+            { a: "serotonergic", b: "tramadol", level: "danger", title: "متلازمة السيروتونين ونوبات الصرع", desc: "ترامادول مع أدوية السيروتونين يرفع بشدة خطر التشنجات ومتلازمة السيروتونين (رجفة، حمى، هذيان)." },
+            { a: "serotonergic", b: "triptan", level: "warn", title: "احتمالية متلازمة السيروتونين", desc: "الجمع بين أدوية الشقيقة (التريبتان) ومضادات الاكتئاب يتطلب حذراً ومراقبة الأعراض." },
+            { a: "opioid", b: "cns_depressant", level: "danger", title: "تثبيط التنفس والغيبوبة", desc: "الجمع بين الأفيونات ومثبطات الجهاز العصبي المركزي (كالبنزوديازيبينات) يضاعف خطر تثبيط التنفس." },
+            { a: "cns_depressant", b: "cns_depressant", level: "warn", title: "زيادة النعاس وتثبيط الجهاز العصبي", desc: "تراكم التأثير المهدئ يزيد الدوخة وضعف التركيز وخطر السقوط؛ تجنب القيادة." },
+            { a: "qt_prolonging", b: "qt_prolonging", level: "warn", title: "تداخل كهربائي قلبي (إطالة QT)", desc: "الجمع بين دواءين يطيلان موجة QT يزيد خطر اضطراب نظم القلب البطيني (Torsades de Pointes)." },
+            { a: "fluoroquinolone", b: "iron", level: "info", title: "نقص امتصاص المضاد الحيوي", desc: "الحديد والمعادن تمنع امتصاص الفلوروكوينولون؛ يجب الفصل بساعتين إلى 4 ساعات على الأقل." },
+            { a: "tetracycline", b: "iron", level: "info", title: "نقص امتصاص التتراسيكلين", desc: "يجب المباعدة بساعتين على الأقل بين دوكسيسيكلين ومكملات الحديد أو الكالسيوم." },
+            { a: "corticosteroid", b: "nsaid", level: "warn", title: "مضاعفة خطر قرحة ونزيف المعدة", desc: "الكورتيزون مع مسكنات NSAIDs يزيد بشدة خطر تقرح المعدة؛ يُنصح بحماية المعدة." },
+            { a: "corticosteroid", b: "insulin", level: "info", title: "ارتفاع سكر الدم", desc: "الكورتيزون يرفع السكر ويعاكس مفعول الأنسولين؛ قد يلزم رفع الجرعة مؤقتاً بإشراف طبي." },
+            { a: "corticosteroid", b: "sulfonylurea", level: "info", title: "ارتفاع سكر الدم", desc: "الكورتيزون يرفع سكر الدم ويقلل كفاءة حبوب السكري؛ راقب قياسات السكر." },
+            { a: "beta_blocker", b: "insulin", level: "warn", title: "إخفاء أعراض هبوط السكر", desc: "حاصرات بيتا قد تخفي تسارع ضربات القلب المنذر بهبوط السكر مع الأنسولين (يبقى التعرق)." },
+            { a: "beta_blocker", b: "sulfonylurea", level: "warn", title: "إخفاء أعراض هبوط السكر", desc: "قد تخفي حاصرات بيتا علامات التنبيه المبكرة لهبوط السكر." },
+            { a: "beta_blocker", b: "ccb", level: "warn", title: "خطر تباطؤ النبض وهبوط الضغط", desc: "خاصة مع فيراباميل وديلتيازيم؛ قد يحدث بطء قلب شديد أو إحصار أذيني بطيني." },
+            { a: "statin", b: "azole", level: "warn", title: "ارتفاع خطر ألم وتلف العضلات", desc: "الأزول يرفع مستوى بعض الستاتينات بالدم ويزيد خطر الاعتلال العضلي." },
+            { a: "statin", b: "macrolide", level: "warn", title: "زيادة خطر ألم العضلات", desc: "بعض الماكرولايدات (مثل كلاريثروميسين وإيريثرومايسين) ترفع مستوى الستاتين بالدم." },
+            { a: "colchicine", b: "macrolide", level: "danger", title: "تسمم كولشيسين خطير", desc: "الماكرولايدات (كالكلاريثروميسين) ترفع مستوى كولشيسين بشدة لدرجة سامة؛ يُمنع الجمع خاصة في القصور الكلوي." },
+            { a: "colchicine", b: "cyp_inhibitor", level: "danger", title: "تسمم كولشيسين شديد", desc: "مثبطات الإنزيمات ترفع مستويات كولشيسين بشكل خطير." },
+            { a: "immunosuppressant", b: "immunosuppressant", level: "warn", title: "تثبيط مناعي مضاعف وزيادة العدوى", desc: "الجمع بين مثبطين للمناعة يرفع خطر العدوى الشديدة؛ لا يتم إلا ضمن بروتوكول اختصاصي دقيق." },
+            { a: "cni", b: "azole", level: "danger", title: "ارتفاع سمية مثبط المناعة على الكلى", desc: "الأزول يرفع تركيز تاكروليمس وسيكلوسبورين بالدم بشكل حاد." },
+            { a: "cni", b: "macrolide", level: "danger", title: "ارتفاع سمية مثبط المناعة", desc: "كلاريثروميسين وإيريثرومايسين يرفعان مستوى تاكروليمس وسيكلوسبورين بالدم." },
+            { a: "nsaid", b: "serotonergic", level: "warn", title: "زيادة خطر النزيف الهضمي", desc: "مضادات الاكتئاب (SSRIs/SNRIs) مع مسكنات NSAIDs تزيد احتمالية النزيف المعدي." },
+            { a: "cyp_inducer", b: "anticoagulant", level: "danger", title: "فقدان فعالية المميع", desc: "محفزات الإنزيمات (مثل كاربامازيبين وفينيتوين) تسرّع تكسير المميعات وتقلل الحماية من الجلطات." },
+            { a: "cyp_inducer", b: "statin", level: "info", title: "انخفاض فعالية خافض الكوليسترول", desc: "محفزات الإنزيمات قد تقلل مستوى الستاتين بالدم." },
+            { a: "sulfonamide", b: "methotrexate", level: "danger", title: "زيادة سمية ميثوتريكسات", desc: "السلفوناميد يرفع سمية ميثوتريكسات على نخاع العظم والدم." }
+        ];
+
+        let activeCategory = "all";
+        let activeOrgan = "ent";
+        let categoriesExpanded = true;
+        let currentModalUid = null;
+        let currentHomeFiltered = [];
+        let visibleLimit = 60;
+        let favorites = JSON.parse(localStorage.getItem('drugGuide_favorites_v3') || '[]');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.copyright-year').forEach(el => el.textContent = new Date().getFullYear());
+            updateDarkModeIcon();
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDrugModal();
+                    closeDonateModal();
+                }
+            });
+
+            if (typeof DRUGS_DB === 'undefined' || !Array.isArray(DRUGS_DB) || DRUGS_DB.length === 0) {
+                document.getElementById('drugsList').innerHTML = `
+                    <div class="bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 p-4 rounded-2xl text-center text-sm font-bold">
+                        تعذر تحميل ملفات الأدوية. تأكد من رفع drugs-1.js إلى drugs-21.js في نفس المجلد مع index.html ومن عدم وجود أخطاء في الأقواس.
+                    </div>`;
+                return;
+            }
+
+            // إعطاء معرف فريد ثابت لكل دواء بناءً على اسمه وفئته
+            DRUGS_DB.forEach((d, idx) => {
+                d._uid = `${d.category || 'x'}__${d.nameEn || d.nameAr}__${idx}`;
+            });
+
+            const catsCount = CATEGORIES.filter(c => c.id !== "all").length;
+            document.getElementById('catTotalCount').textContent = catsCount;
+            document.getElementById('aboutTotalCats').textContent = catsCount;
+            document.getElementById('aboutTotalDrugs').textContent = DRUGS_DB.length;
+
+            renderCategories();
+            handleSearch();
+            renderOrgans();
+            selectOrgan(activeOrgan);
+            populateInteractionSelects();
+            renderFavorites();
+        });
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('drugGuide_darkMode', isDark);
+            updateDarkModeIcon();
+        }
+
+        function updateDarkModeIcon() {
+            const icon = document.getElementById('darkModeIcon');
+            if (!icon) return;
+            const isDark = document.documentElement.classList.contains('dark');
+            icon.className = isDark ? 'fa-solid fa-sun text-amber-300 text-sm' : 'fa-solid fa-moon text-sm';
+        }
+
+        function getCategoryObj(catId) {
+            return CATEGORIES.find(c => c.id === catId) || { id: catId, name: catId, icon: "💊" };
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            const list = CATEGORIES.filter(c => c.id !== "all");
+            grid.innerHTML = list.map(cat => {
+                const isSelected = activeCategory === cat.id;
+                return `
+                    <button onclick="selectCategory('${cat.id}')" 
+                        class="text-right p-2.5 rounded-2xl border transition active:scale-[0.97] flex items-center gap-2 shadow-sm
+                        ${isSelected ? 'bg-teal-700 text-white border-teal-700 shadow-md' : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-100 dark:border-slate-800 hover:border-teal-200 dark:hover:border-teal-700'}">
+                        <div class="w-8 h-8 shrink-0 rounded-xl flex items-center justify-center text-base ${isSelected ? 'bg-white/20' : 'bg-teal-50 dark:bg-teal-950/60'}">
+                            <span>${cat.icon}</span>
+                        </div>
+                        <span class="text-[11px] sm:text-xs font-bold leading-tight">${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleCategoriesExpand() {
+            categoriesExpanded = !categoriesExpanded;
+            document.getElementById('categoriesGrid').classList.toggle('hidden', !categoriesExpanded);
+            document.getElementById('toggleCatBtn').textContent = categoriesExpanded ? 'طيّ الأقسام' : 'عرض الأقسام';
+        }
+
+        function selectCategory(catId) {
+            activeCategory = (activeCategory === catId) ? "all" : catId;
+            visibleLimit = 60;
+            renderCategories();
+            handleSearch();
+        }
+
+        function resetCategoryFilter() {
+            activeCategory = "all";
+            visibleLimit = 60;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderCategories();
+            handleSearch();
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+                switchTab('home', true, false);
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            let filtered = DRUGS_DB;
+
+            if (activeCategory !== "all") {
+                filtered = filtered.filter(d => d.category === activeCategory);
+            }
+
+            if (query) {
+                filtered = filtered.filter(d => {
+                    const catName = getCategoryObj(d.category).name;
+                    const organNames = (d.organs || []).map(o => ORGANS.find(x => x.id === o)?.name || '').join(' ');
+                    const haystack = `${d.nameAr} ${d.nameEn} ${d.scientificClass} ${d.dosage} ${d.notes} ${d.keywords || ''} ${catName} ${organNames}`.toLowerCase();
+                    return haystack.includes(query);
+                });
+            }
+
+            const heading = document.getElementById('resultsHeading');
+            if (activeCategory !== "all") {
+                const c = getCategoryObj(activeCategory);
+                heading.innerHTML = `<span>${c.icon}</span> ${c.name}`;
+            } else if (query) {
+                heading.innerHTML = `<i class="fa-solid fa-magnifying-glass text-teal-700 dark:text-teal-400"></i> نتائج البحث عن "${escapeHtml(query)}"`;
+            } else {
+                heading.innerHTML = `<i class="fa-solid fa-pills text-medblue-600 dark:text-sky-400"></i> جميع الأدوية`;
+            }
+
+            currentHomeFiltered = filtered;
+            renderHomeDrugs();
+        }
+
+        function renderHomeDrugs() {
+            const slice = currentHomeFiltered.slice(0, visibleLimit);
+            renderDrugs(slice, 'drugsList', null, currentHomeFiltered.length);
+
+            const loadMoreWrap = document.getElementById('loadMoreWrap');
+            if (currentHomeFiltered.length > visibleLimit) {
+                loadMoreWrap.classList.remove('hidden');
+            } else {
+                loadMoreWrap.classList.add('hidden');
+            }
+        }
+
+        function loadMoreDrugs() {
+            visibleLimit += 60;
+            renderHomeDrugs();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            visibleLimit = 60;
+            handleSearch();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function renderDrugs(list, containerId = 'drugsList', bestOrganId = null, totalOverride = null) {
+            const container = document.getElementById(containerId);
+            const totalCount = totalOverride !== null ? totalOverride : list.length;
+
+            if (containerId === 'drugsList') {
+                document.getElementById('resultsCount').textContent = `${totalCount} دواء`;
+            } else if (containerId === 'organResultsList') {
+                document.getElementById('organCount').textContent = `${totalCount} دواء`;
+            } else if (containerId === 'favoritesList') {
+                document.getElementById('favoritesCount').textContent = `${totalCount} دواء`;
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = containerId === 'favoritesList'
+                    ? `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800">
+                        <i class="fa-regular fa-heart text-3xl text-slate-300 dark:text-slate-600 mb-2"></i>
+                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">قائمة المفضلة فارغة حالياً</p>
+                        <p class="text-xs text-slate-400 mt-1">اضغط على أيقونة القلب لحفظ أي دواء هنا.</p>
+                      </div>`
+                    : `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800">
+                        <i class="fa-solid fa-file-circle-question text-3xl text-slate-300 dark:text-slate-600 mb-2"></i>
+                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">لم يتم العثور على أدوية مطابقة</p>
+                        <p class="text-xs text-slate-400 mt-1">جرّب البحث بالاسم العربي أو الإنجليزي أو العرض المرضي.</p>
+                      </div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(drug => {
+                const cat = getCategoryObj(drug.category);
+                const isBest = bestOrganId && drug.bestForOrgans && drug.bestForOrgans.includes(bestOrganId);
+                const isFav = favorites.includes(drug._uid);
+                const safeUid = drug._uid.replace(/'/g, "\\'");
+                return `
+                    <div onclick="openDrugModal('${safeUid}')" 
+                        class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-4 border transition hover:shadow-md active:scale-[0.99]
+                        ${isBest ? 'border-teal-500 ring-1 ring-teal-500/20 shadow-sm' : 'border-slate-100 dark:border-slate-800 shadow-sm'}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="space-y-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300">${cat.icon} ${cat.name}</span>
+                                    ${isBest ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-600 text-white"><i class="fa-solid fa-star text-[9px] ml-0.5"></i>الخيار الأنسب</span>' : ''}
+                                </div>
+                                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${drug.nameAr}</h4>
+                                <p dir="ltr" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold text-right truncate">${drug.nameEn}</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="event.stopPropagation(); toggleFavorite('${safeUid}')" aria-label="حفظ في المفضلة" class="w-8 h-8 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center transition">
+                                    <i class="${isFav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-slate-400 dark:text-slate-500'} text-sm"></i>
+                                </button>
+                                <i class="fa-solid fa-chevron-left text-slate-300 dark:text-slate-600 text-xs"></i>
+                            </div>
+                        </div>
+
+                        <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 truncate">${drug.scientificClass}</p>
+
+                        <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs text-teal-800 dark:text-teal-300 font-bold">
+                            <i class="fa-solid fa-clock text-teal-600 dark:text-teal-400"></i>
+                            <span class="truncate">${drug.dosage}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleFavorite(uid) {
+            const idx = favorites.indexOf(uid);
+            if (idx === -1) {
+                favorites.push(uid);
+                showToast('تمت الإضافة إلى المفضلة');
+            } else {
+                favorites.splice(idx, 1);
+                showToast('تمت الإزالة من المفضلة');
+            }
+            localStorage.setItem('drugGuide_favorites_v3', JSON.stringify(favorites));
+
+            renderHomeDrugs();
+            selectOrgan(activeOrgan);
+            renderFavorites();
+            if (currentModalUid === uid) updateModalFavButton(uid);
+        }
+
+        function toggleFavoriteFromModal() {
+            if (currentModalUid !== null) toggleFavorite(currentModalUid);
+        }
+
+        function updateModalFavButton(uid) {
+            const btn = document.getElementById('modalFavBtn');
+            const isFav = favorites.includes(uid);
+            btn.innerHTML = `<i class="${isFav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-slate-500 dark:text-slate-400'}"></i>`;
+        }
+
+        function renderFavorites() {
+            renderDrugs(DRUGS_DB.filter(d => favorites.includes(d._uid)), 'favoritesList');
+        }
+
+        function renderOrgans() {
+            const container = document.getElementById('organsChips');
+            container.innerHTML = ORGANS.map(org => {
+                const isActive = activeOrgan === org.id;
+                const icon = ORGAN_ICONS[org.id] || "fa-circle-dot";
+                return `
+                    <button onclick="selectOrgan('${org.id}')"
+                        class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border active:scale-95
+                        ${isActive ? 'bg-teal-700 text-white border-teal-700 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-teal-50 dark:hover:bg-teal-950/50'}">
+                        <i class="fa-solid ${icon}"></i>
+                        <span>${org.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectOrgan(organId) {
+            activeOrgan = organId;
+            renderOrgans();
+
+            const organObj = ORGANS.find(o => o.id === organId) || { name: organId };
+            const icon = ORGAN_ICONS[organId] || "fa-circle-dot";
+            document.getElementById('organHeading').innerHTML = `<i class="fa-solid ${icon} text-teal-700 dark:text-teal-400 ml-1"></i> ${organObj.name}`;
+
+            const matching = DRUGS_DB.filter(d => d.organs && d.organs.includes(organId));
+            matching.sort((a, b) => {
+                const aBest = (a.bestForOrgans && a.bestForOrgans.includes(organId)) ? 1 : 0;
+                const bBest = (b.bestForOrgans && b.bestForOrgans.includes(organId)) ? 1 : 0;
+                return bBest - aBest;
+            });
+
+            renderDrugs(matching, 'organResultsList', organId);
+        }
+
+        // --- فاحص التفاعلات ---
+        function populateInteractionSelects(slot = 0, filterText = "") {
+            const slots = slot === 0 ? [1, 2] : [slot];
+            const cats = CATEGORIES.filter(c => c.id !== "all");
+            const q = filterText.trim().toLowerCase();
+
+            slots.forEach(num => {
+                const sel = document.getElementById(`drugSelect${num}`);
+                const prevVal = sel.value;
+
+                const html = cats.map(cat => {
+                    const catDrugs = DRUGS_DB.filter(d => {
+                        if (d.category !== cat.id) return false;
+                        if (!q) return true;
+                        return `${d.nameAr} ${d.nameEn} ${d.keywords || ''}`.toLowerCase().includes(q);
+                    });
+                    if (catDrugs.length === 0) return '';
+                    return `<optgroup label="${cat.icon} ${cat.name}">
+                        ${catDrugs.map(d => `<option value="${d._uid}">${d.nameAr} (${d.nameEn})</option>`).join('')}
+                    </optgroup>`;
+                }).join('');
+
+                sel.innerHTML = html || `<option value="">لا توجد نتائج مطابقة</option>`;
+
+                if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+                    sel.value = prevVal;
+                }
+            });
+
+            if (slot === 0) {
+                const w = DRUGS_DB.find(d => d.nameEn.includes("Warfarin"));
+                const n = DRUGS_DB.find(d => d.nameEn.includes("Ibuprofen") || d.nameEn.includes("Diclofenac"));
+                if (w) document.getElementById('drugSelect1').value = w._uid;
+                if (n) document.getElementById('drugSelect2').value = n._uid;
+                checkDrugInteraction();
+            }
+        }
+
+        function filterInteractionDropdown(slot) {
+            const val = document.getElementById(`filterSelect${slot}`).value;
+            populateInteractionSelects(slot, val);
+            checkDrugInteraction();
+        }
+
+        function expandTags(rawTags = []) {
+            const set = new Set(rawTags);
+            if (set.has("warfarin")) set.add("anticoagulant");
+            if (set.has("clopidogrel")) set.add("antiplatelet");
+            if (set.has("ciprofloxacin")) set.add("fluoroquinolone");
+            if (set.has("tramadol")) { set.add("opioid"); set.add("serotonergic"); }
+            if (set.has("ace_inhibitor") || set.has("arb")) set.add("raas_blocker");
+            if (set.has("ssri") || set.has("snri")) set.add("serotonergic");
+            if (set.has("omeprazole")) set.add("cyp_inhibitor");
+            return Array.from(set);
+        }
+
+        function checkDrugInteraction() {
+            const uid1 = document.getElementById('drugSelect1').value;
+            const uid2 = document.getElementById('drugSelect2').value;
+            const container = document.getElementById('interactionResult');
+
+            if (!uid1 || !uid2) {
+                container.innerHTML = '';
+                return;
+            }
+
+            if (uid1 === uid2) {
+                container.innerHTML = `
+                    <div class="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-center">
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">يرجى اختيار دواءين مختلفين لفحص التفاعل بينهما.</p>
+                    </div>`;
+                return;
+            }
+
+            const d1 = DRUGS_DB.find(d => d._uid === uid1);
+            const d2 = DRUGS_DB.find(d => d._uid === uid2);
+            if (!d1 || !d2) return;
+
+            const t1 = expandTags(d1.interactionTags || []);
+            const t2 = expandTags(d2.interactionTags || []);
+            const matches = [];
+            const seenTitles = new Set();
+
+            // 1. فحص القواعد المتقاطعة بين الدواءين
+            TAG_INTERACTION_RULES.forEach(rule => {
+                const hit = (t1.includes(rule.a) && t2.includes(rule.b)) || (t1.includes(rule.b) && t2.includes(rule.a));
+                if (hit && !seenTitles.has(rule.title)) {
+                    seenTitles.add(rule.title);
+                    matches.push(rule);
+                }
+            });
+
+            // 2. فحص خاصة: سيبروفلوكساسين + تيزانيدين
+            const namesCombo = `${d1.nameEn} ${d2.nameEn}`.toLowerCase();
+            if (namesCombo.includes("ciprofloxacin") && namesCombo.includes("tizanidine")) {
+                matches.unshift({
+                    level: "danger",
+                    title: "تداخل ممنوع: سيبروفلوكساسين + تيزانيدين",
+                    desc: "يرفع سيبروفلوكساسين تركيز تيزانيدين بالدم أضعافاً مضاعفة مسبباً هبوط ضغط حاداً ونعاساً شديداً."
+                });
+            }
+
+            // 3. فحص التكرار العلاجي لنفس الفئة الحساسة
+            const duplicateChecks = [
+                { tag: "nsaid", level: "danger", title: "تكرار مضادات الالتهاب (NSAIDs)", desc: "الجمع بين دواءين من عائلة NSAIDs لا يزيد التسكين بل يضاعف خطر قرحة ونزيف المعدة والفشل الكلوي." },
+                { tag: "statin", level: "danger", title: "تكرار أدوية الكوليسترول (Statins)", desc: "لا يجوز الجمع بين دواءين من فئة الستاتين معاً لتفادي تسمم العضلات والكبد." },
+                { tag: "ace_inhibitor", level: "danger", title: "تكرار مثبطات ACE", desc: "لا يُجمع بين دواءين من نفس فئة خافضات الضغط لتجنب هبوط الضغط الحاد وإصابة الكلى." },
+                { tag: "arb", level: "danger", title: "تكرار حاصرات الأنجيوتنسين (ARBs)", desc: "ازدواجية غير مبررة ترفع خطر هبوط الضغط وارتفاع البوتاسيوم." },
+                { tag: "sulfonylurea", level: "danger", title: "تكرار محفزات الأنسولين (Sulfonylureas)", desc: "الجمع بين دواءين من نفس الفئة يسبب هبوطاً شديداً وخطيراً في سكر الدم." },
+                { tag: "antiplatelet", level: "warn", title: "علاج مزدوج مضاد للصفائح (DAPT)", desc: "يُستخدم أحياناً بإشراف طبيب القلب بعد القسطرة والدعامات، لكنه يرفع خطر النزيف." }
+            ];
+
+            duplicateChecks.forEach(dc => {
+                if (t1.includes(dc.tag) && t2.includes(dc.tag) && !seenTitles.has(dc.title)) {
+                    seenTitles.add(dc.title);
+                    matches.push(dc);
+                }
+            });
+
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 space-y-2 fade-in">
+                        <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-extrabold text-sm">
+                            <i class="fa-solid fa-circle-check text-lg"></i>
+                            <span>لم يُسجّل تفاعل سريري شائع بين الدواءين</span>
+                        </div>
+                        <p class="text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
+                            لا يوجد تعارض مُسجّل ضمن القواعد المعتمدة بين <strong>${d1.nameAr}</strong> و <strong>${d2.nameAr}</strong>.
+                        </p>
+                        <p class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">
+                            ملاحظة: قد توجد تداخلات خاصة بوظائف الكلى أو الكبد أو الجرعات؛ استشر الطبيب أو الصيدلي دائماً.
+                        </p>
+                    </div>`;
+                return;
+            }
+
+            const levelStyles = {
+                danger: {
+                    box: 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60',
+                    badge: 'bg-rose-600 text-white',
+                    badgeText: 'خطير / ممنوع غالباً',
+                    title: 'text-rose-900 dark:text-rose-200',
+                    icon: 'fa-triangle-exclamation text-rose-600 dark:text-rose-400'
+                },
+                warn: {
+                    box: 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60',
+                    badge: 'bg-amber-600 text-white',
+                    badgeText: 'تحذير / يتطلب مراقبة',
+                    title: 'text-amber-900 dark:text-amber-200',
+                    icon: 'fa-circle-exclamation text-amber-600 dark:text-amber-400'
+                },
+                info: {
+                    box: 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/60',
+                    badge: 'bg-sky-600 text-white',
+                    badgeText: 'تنبيه / مباعدة زمنية',
+                    title: 'text-sky-900 dark:text-sky-200',
+                    icon: 'fa-circle-info text-sky-600 dark:text-sky-400'
+                }
+            };
+
+            container.innerHTML = matches.map(m => {
+                const st = levelStyles[m.level] || levelStyles.warn;
+                return `
+                    <div class="${st.box} border rounded-2xl p-4 space-y-2 fade-in mb-3">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2 font-extrabold text-sm ${st.title}">
+                                <i class="fa-solid ${st.icon} text-lg"></i>
+                                <span>${m.title}</span>
+                            </div>
+                            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${st.badge}">${st.badgeText}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${m.desc}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function switchTab(tab, updateNav = true, scrollTop = true) {
+            ['home', 'organs', 'interactions', 'favorites', 'about'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+            if (tab === 'favorites') renderFavorites();
+
+            if (updateNav) {
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('text-teal-700', 'dark:text-teal-400', 'font-bold');
+                    btn.classList.add('text-slate-400', 'dark:text-slate-500', 'font-semibold');
+                });
+                const activeBtn = document.getElementById(`nav-${tab}`);
+                if (activeBtn) {
+                    activeBtn.classList.remove('text-slate-400', 'dark:text-slate-500', 'font-semibold');
+                    activeBtn.classList.add('text-teal-700', 'dark:text-teal-400', 'font-bold');
+                }
+                if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function openDrugModal(uid) {
+            const drug = DRUGS_DB.find(d => d._uid === uid);
+            if (!drug) return;
+            currentModalUid = uid;
+            const cat = getCategoryObj(drug.category);
+
+            document.getElementById('modalCategory').textContent = `${cat.icon} ${cat.name}`;
+            document.getElementById('modalDrugName').textContent = drug.nameAr;
+            document.getElementById('modalDrugEn').textContent = drug.nameEn;
+            document.getElementById('modalScientific').textContent = drug.scientificClass;
+            document.getElementById('modalDose').textContent = drug.dosage;
+            document.getElementById('modalNotes').textContent = drug.notes;
+
+            const organsHtml = (drug.organs || []).map(o => {
+                const org = ORGANS.find(x => x.id === o);
+                const isBest = drug.bestForOrgans && drug.bestForOrgans.includes(o);
+                return `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${isBest ? 'bg-teal-600 text-white' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}">
+                    ${isBest ? '★ ' : ''}${org ? org.name : o}
+                </span>`;
+            }).join('');
+            document.getElementById('modalOrgans').innerHTML = organsHtml;
+
+            const tagsWrap = document.getElementById('modalTagsWrap');
+            if (drug.interactionTags && drug.interactionTags.length > 0) {
+                tagsWrap.classList.remove('hidden');
+                document.getElementById('modalTags').textContent = drug.interactionTags.join(', ');
+            } else {
+                tagsWrap.classList.add('hidden');
+            }
+
+            updateModalFavButton(uid);
+            document.getElementById('drugModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrugModal() {
+            document.getElementById('drugModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            currentModalUid = null;
+        }
+
+        function openDonateModal() {
+            document.getElementById('donateModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDonateModal() {
+            document.getElementById('donateModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function copyText(text, message) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(message || 'تم النسخ بنجاح'))
+                    .catch(() => fallbackCopy(text, message));
+            } else {
+                fallbackCopy(text, message);
+            }
+        }
+
+        function fallbackCopy(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'تم النسخ بنجاح');
+            } catch (e) {
+                showToast('يرجى النسخ يدوياً');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
